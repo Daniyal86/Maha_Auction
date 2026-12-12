@@ -19,7 +19,23 @@ require_once __DIR__ . '/../config/google.php';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MahaAuctions - Maharashtra Premium Statutory Auction & Heavy Deposit Portal</title>
+  <title><?php echo isset($page_title) ? htmlspecialchars($page_title) : 'MahaAuctions - Maharashtra Premium Statutory Auction & Heavy Deposit Portal'; ?></title>
+  
+  <!-- Open Graph / WhatsApp / Social Media Share Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MahaAuctions">
+  <meta property="og:title" content="<?php echo htmlspecialchars($og_title ?? ($page_title ?? 'MahaAuctions - Verified Bank Auction Properties in Maharashtra')); ?>">
+  <meta property="og:description" content="<?php echo htmlspecialchars($og_description ?? 'Explore verified SARFAESI bank auctions, commercial assets, residential properties, and easy loan assistance across Maharashtra.'); ?>">
+  <?php if (!empty($og_image)): ?>
+  <meta property="og:image" content="<?php echo htmlspecialchars($og_image); ?>">
+  <meta name="twitter:image" content="<?php echo htmlspecialchars($og_image); ?>">
+  <?php endif; ?>
+  <?php if (!empty($og_url)): ?>
+  <meta property="og:url" content="<?php echo htmlspecialchars($og_url); ?>">
+  <?php endif; ?>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?php echo htmlspecialchars($og_title ?? ($page_title ?? 'MahaAuctions')); ?>">
+  <meta name="twitter:description" content="<?php echo htmlspecialchars($og_description ?? 'Verified SARFAESI bank auction properties across Maharashtra.'); ?>">
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -107,6 +123,7 @@ require_once __DIR__ . '/../config/google.php';
         <div class="hidden md:flex items-center space-x-6">
           <a href="index.php" class="<?php echo $current_page == 'index.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Home</a>
           <a href="search.php" class="<?php echo $current_page == 'search.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Data Surfing</a>
+          <a href="loan_enquiry.php" class="<?php echo $current_page == 'loan_enquiry.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Loan Enquiry</a>
           <a href="advisory.php" class="<?php echo $current_page == 'advisory.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Legal Guidance</a>
           <a href="agents.php" class="<?php echo $current_page == 'agents.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Verified Agents</a>
           <a href="about.php" class="<?php echo $current_page == 'about.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">About</a>
@@ -189,6 +206,10 @@ require_once __DIR__ . '/../config/google.php';
                     <i data-lucide="calendar" class="h-4 w-4 text-slate-400"></i>
                     <span>Leads Board</span>
                   </a>
+                  <a href="javascript:void(0)" onclick="navigateToDashboardTab('admin_dashboard.php', 'loan_enquiries', 'switchAdminTab')" class="flex items-center space-x-2 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-premium-emerald rounded-lg mx-2 transition-colors">
+                    <i data-lucide="landmark" class="h-4 w-4 text-slate-400"></i>
+                    <span>Loan Enquiries</span>
+                  </a>
                   <a href="javascript:void(0)" onclick="navigateToDashboardTab('admin_dashboard.php', 'consults', 'switchAdminTab')" class="flex items-center space-x-2 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-premium-emerald rounded-lg mx-2 transition-colors">
                     <i data-lucide="message-square" class="h-4 w-4 text-slate-400"></i>
                     <span>Consultations</span>
@@ -235,6 +256,7 @@ require_once __DIR__ . '/../config/google.php';
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2 shadow-inner">
       <a href="index.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'index.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Home</a>
       <a href="search.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'search.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Data Surfing</a>
+      <a href="loan_enquiry.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'loan_enquiry.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Loan Enquiry</a>
       <a href="advisory.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'advisory.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Legal Guidance</a>
       <a href="agents.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'agents.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Verified Agents</a>
       <a href="about.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'about.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">About</a>
@@ -313,6 +335,10 @@ require_once __DIR__ . '/../config/google.php';
               <a href="javascript:void(0)" onclick="navigateToDashboardTab('admin_dashboard.php', 'leads', 'switchAdminTab')" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-premium-emerald">
                 <i data-lucide="calendar" class="h-4 w-4 text-slate-400"></i>
                 <span>Leads Board</span>
+              </a>
+              <a href="javascript:void(0)" onclick="navigateToDashboardTab('admin_dashboard.php', 'loan_enquiries', 'switchAdminTab')" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-premium-emerald">
+                <i data-lucide="landmark" class="h-4 w-4 text-slate-400"></i>
+                <span>Loan Enquiries</span>
               </a>
               <a href="javascript:void(0)" onclick="navigateToDashboardTab('admin_dashboard.php', 'consults', 'switchAdminTab')" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-premium-emerald">
                 <i data-lucide="message-square" class="h-4 w-4 text-slate-400"></i>

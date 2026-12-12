@@ -346,11 +346,23 @@ require_once 'includes/header.php';
                   </span>
                 </div>
 
-                <!-- CTA Button (Full width, 38-42px height on mobile, rounded 10px) -->
-                <a href="property.php?id=<?php echo htmlspecialchars($prop['id']); ?>" class="w-full h-10 sm:h-12 inline-flex items-center justify-center space-x-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white rounded-lg sm:rounded-xl text-xs sm:text-base font-extrabold shadow-sm sm:shadow-md transition-all touch-target">
-                  <span>View Details</span>
-                  <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
-                </a>
+                <!-- CTA Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <a href="property.php?id=<?php echo htmlspecialchars($prop['id']); ?>" class="flex-1 h-9 sm:h-11 inline-flex items-center justify-center space-x-1 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-extrabold shadow-sm transition-all">
+                    <span>View Details</span>
+                    <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                  </a>
+                  <button type="button" onclick="openPropertyShareModal(this)"
+                    data-id="<?php echo htmlspecialchars($prop['id']); ?>"
+                    data-title="<?php echo htmlspecialchars($prop['title']); ?>"
+                    data-price="<?php echo htmlspecialchars($prop['reserve_price']); ?>"
+                    data-address="<?php echo htmlspecialchars($prop['address']); ?>"
+                    data-category="<?php echo htmlspecialchars($prop['category']); ?>"
+                    class="btn-compact shrink-0 h-9 w-9 sm:h-11 sm:w-11 inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-lg sm:rounded-xl transition-colors"
+                    title="Share Property" aria-label="Share Property">
+                    <i data-lucide="share-2" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+                  </button>
+                </div>
               </div>
 
             </div>

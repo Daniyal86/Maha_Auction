@@ -185,6 +185,99 @@ if ($is_admin) {
                 }
             }
         }
+
+        // Update Live Visitor Activity Range Settings
+        if (isset($_POST['update_live_range'])) {
+            $new_min = max(1, (int)($_POST['live_users_min'] ?? 20));
+            $new_max = max($new_min, (int)($_POST['live_users_max'] ?? 150));
+            try {
+                $pdo->exec("
+                    CREATE TABLE IF NOT EXISTS `site_settings` (
+                      `setting_key` VARCHAR(64) PRIMARY KEY,
+                      `setting_value` TEXT NOT NULL,
+                      `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+                ");
+                $upsert = $pdo->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
+                $upsert->execute(['live_users_min', (string)$new_min]);
+                $upsert->execute(['live_users_max', (string)$new_max]);
+                $success_msg = "Live user activity range updated to {$new_min} – {$new_max} users.";
+            } catch (PDOException $e) {
+                $error_msg = 'Failed to update live user range: ' . $e->getMessage();
+            }
+        }
+
+        // Update Loan Enquiry Status
+        if (isset($_POST['update_loan_status'])) {
+            $loan_id = (int)($_POST['loan_id'] ?? 0);
+            $new_status = trim($_POST['status'] ?? 'New');
+            $allowed_statuses = ['New', 'Contacted', 'In Review', 'Approved', 'Rejected'];
+            if ($loan_id > 0 && in_array($new_status, $allowed_statuses, true)) {
+                try {
+                    $pdo->prepare("UPDATE loan_enquiries SET status = ? WHERE id = ?")->execute([$new_status, $loan_id]);
+                    $success_msg = "Loan enquiry #{$loan_id} status updated to {$new_status}.";
+                } catch (PDOException $e) {
+                    $error_msg = 'Failed to update loan enquiry status.';
+                }
+            }
+        }
+
+        // Delete Loan Enquiry
+        if (isset($_POST['delete_loan_enquiry'])) {
+            $loan_id = (int)($_POST['loan_id'] ?? 0);
+            if ($loan_id > 0) {
+                try {
+                    $pdo->prepare("DELETE FROM loan_enquiries WHERE id = ?")->execute([$loan_id]);
+                    $success_msg = "Loan enquiry #{$loan_id} removed.";
+                } catch (PDOException $e) {
+                    $error_msg = 'Failed to delete loan enquiry.';
+                }
+            }
+        }
+    }
+
+    // Fetch Live User Activity Range Settings
+    $live_min = 20;
+    $live_max = 150;
+    try {
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS `site_settings` (
+              `setting_key` VARCHAR(64) PRIMARY KEY,
+              `setting_value` TEXT NOT NULL,
+              `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ");
+        $pdo->exec("INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`) VALUES ('live_users_min', '20'), ('live_users_max', '150')");
+        $settings_rows = $pdo->query("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('live_users_min', 'live_users_max')")->fetchAll(PDO::FETCH_KEY_PAIR);
+        if (isset($settings_rows['live_users_min'])) $live_min = max(1, (int)$settings_rows['live_users_min']);
+        if (isset($settings_rows['live_users_max'])) $live_max = max($live_min, (int)$settings_rows['live_users_max']);
+    } catch (PDOException $e) {
+        // Use defaults
+    }
+
+    // Fetch Loan Enquiries
+    $loan_enquiries = [];
+    $total_loan_enquiries = 0;
+    try {
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS `loan_enquiries` (
+              `id` INT AUTO_INCREMENT PRIMARY KEY,
+              `customer_name` VARCHAR(120) NOT NULL,
+              `mobile_number` VARCHAR(20) NOT NULL,
+              `email` VARCHAR(150) NOT NULL,
+              `property_location` VARCHAR(255) NOT NULL,
+              `estimated_value` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+              `required_loan_amount` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+              `loan_type` VARCHAR(100) NOT NULL,
+              `additional_info` TEXT DEFAULT NULL,
+              `status` ENUM('New', 'Contacted', 'In Review', 'Approved', 'Rejected') DEFAULT 'New',
+              `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ");
+        $loan_enquiries = $pdo->query("SELECT * FROM loan_enquiries ORDER BY created_at DESC")->fetchAll();
+        $total_loan_enquiries = count($loan_enquiries);
+    } catch (PDOException $e) {
+        // Keep empty array
     }
 
     // Fetch Stats
@@ -274,6 +367,7 @@ require_once 'includes/header.php';
           <button onclick="switchAdminTab('listings')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="listings">Properties</button>
           <button onclick="switchAdminTab('add_property')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="add_property">Post Property</button>
           <button onclick="switchAdminTab('leads')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="leads">Leads Board</button>
+          <button onclick="switchAdminTab('loan_enquiries')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="loan_enquiries">Loan Enquiries (<?php echo $total_loan_enquiries; ?>)</button>
           <button onclick="switchAdminTab('consults')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="consults">Consultations</button>
           <button onclick="switchAdminTab('agents')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="agents">Agents & Cities</button>
         </div>
@@ -358,6 +452,36 @@ require_once 'includes/header.php';
             <span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Brochure leads</span>
             <span class="text-2xl font-black text-slate-800"><?php echo $total_general_leads; ?></span>
           </div>
+        </div>
+      </div>
+
+      <!-- Live Visitor Activity Range Control -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="activity" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-slate-900">Live Visitor Counter Range</h3>
+              <p class="text-xs text-slate-500 font-semibold">Set the minimum and maximum active user count shown on the website live activity indicator (default: 20 – 150).</p>
+            </div>
+          </div>
+          <form method="POST" class="flex flex-wrap sm:flex-nowrap items-end gap-2.5">
+            <input type="hidden" name="update_live_range" value="1">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Min Users</label>
+              <input type="number" name="live_users_min" min="1" max="10000" required value="<?php echo (int)$live_min; ?>" class="w-24 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-black text-slate-800 focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Max Users</label>
+              <input type="number" name="live_users_max" min="1" max="10000" required value="<?php echo (int)$live_max; ?>" class="w-24 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-black text-slate-800 focus:outline-none focus:border-emerald-500">
+            </div>
+            <button type="submit" class="btn-compact h-9 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-sm transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="save" class="h-3.5 w-3.5"></i>
+              <span>Save Range</span>
+            </button>
+          </form>
         </div>
       </div>
 
@@ -926,6 +1050,104 @@ require_once 'includes/header.php';
       </div><!-- End inner grid (tab-add_property) -->
     </div>
 
+    <!-- TAB: LOAN ENQUIRIES MANAGEMENT -->
+    <div id="tab-loan_enquiries" class="admin-tab-content hidden bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-black text-slate-900 flex items-center gap-2">
+            <i data-lucide="landmark" class="h-5 w-5 text-emerald-600"></i>
+            <span>Loan Enquiries Registry</span>
+          </h2>
+          <p class="text-xs text-slate-500 font-semibold mt-0.5">Manage customer financing requests submitted via the Loan Enquiry page.</p>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black self-start">
+          <?php echo $total_loan_enquiries; ?> Total Enquiries
+        </span>
+      </div>
+
+      <?php if (empty($loan_enquiries)): ?>
+        <div class="p-12 text-center text-slate-400">
+          <i data-lucide="inbox" class="h-10 w-10 mx-auto mb-2 opacity-60"></i>
+          <p class="text-sm font-bold">No loan enquiries submitted yet.</p>
+        </div>
+      <?php else: ?>
+        <div class="responsive-table-wrapper">
+          <table class="w-full text-left border-collapse min-w-[900px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-400 text-[10px] font-extrabold uppercase tracking-wider">
+                <th class="px-4 py-3">Applicant</th>
+                <th class="px-4 py-3">Loan Type &amp; Location</th>
+                <th class="px-4 py-3">Value / Loan Amt</th>
+                <th class="px-4 py-3">Notes</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              <?php foreach ($loan_enquiries as $le):
+                $wa_num = preg_replace('/[^0-9]/', '', $le['mobile_number']);
+                if (strlen($wa_num) === 10) $wa_num = '91' . $wa_num;
+                $wa_msg = "Hello {$le['customer_name']}, regarding your MahaAuctions {$le['loan_type']} enquiry (#{$le['id']}) for {$le['property_location']}. Our finance team is ready to assist you.";
+              ?>
+                <tr class="hover:bg-slate-50/70 transition-colors">
+                  <td class="px-4 py-3.5 align-top">
+                    <div class="font-black text-slate-900"><?php echo htmlspecialchars($le['customer_name']); ?></div>
+                    <div class="text-slate-500 font-semibold mt-0.5"><?php echo htmlspecialchars($le['mobile_number']); ?></div>
+                    <div class="text-slate-400 font-medium truncate max-w-[180px]"><?php echo htmlspecialchars($le['email']); ?></div>
+                    <div class="text-[10px] text-slate-400 mt-1">#<?php echo (int)$le['id']; ?> • <?php echo date('d M Y, h:i A', strtotime($le['created_at'])); ?></div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <span class="inline-block bg-slate-100 text-slate-700 font-extrabold px-2 py-0.5 rounded text-[10px] uppercase"><?php echo htmlspecialchars($le['loan_type']); ?></span>
+                    <div class="text-slate-600 font-semibold mt-1.5 max-w-[200px]"><?php echo htmlspecialchars($le['property_location']); ?></div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">Est. Value</div>
+                    <div class="font-extrabold text-slate-800">₹ <?php echo number_format((float)$le['estimated_value'], 0, '.', ','); ?></div>
+                    <div class="text-[10px] text-emerald-600 uppercase font-bold mt-1">Loan Required</div>
+                    <div class="font-black text-emerald-700">₹ <?php echo number_format((float)$le['required_loan_amount'], 0, '.', ','); ?></div>
+                  </td>
+                  <td class="px-4 py-3.5 align-top max-w-[200px]">
+                    <p class="text-slate-600 font-medium line-clamp-3"><?php echo htmlspecialchars($le['additional_info'] ?: '—'); ?></p>
+                  </td>
+                  <td class="px-4 py-3.5 align-top">
+                    <form method="POST" class="inline-flex items-center gap-1.5">
+                      <input type="hidden" name="update_loan_status" value="1">
+                      <input type="hidden" name="loan_id" value="<?php echo (int)$le['id']; ?>">
+                      <select name="status" onchange="this.form.submit()" class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 focus:outline-none focus:border-emerald-500">
+                        <?php foreach (['New', 'Contacted', 'In Review', 'Approved', 'Rejected'] as $st): ?>
+                          <option value="<?php echo $st; ?>" <?php echo ($le['status'] === $st) ? 'selected' : ''; ?>><?php echo $st; ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </form>
+                  </td>
+                  <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a href="tel:<?php echo htmlspecialchars($le['mobile_number']); ?>" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" title="Call">
+                        <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                      </a>
+                      <a href="https://wa.me/<?php echo urlencode($wa_num); ?>?text=<?php echo rawurlencode($wa_msg); ?>" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#128C7E]" title="WhatsApp">
+                        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                      </a>
+                      <a href="mailto:<?php echo rawurlencode($le['email']); ?>?subject=<?php echo rawurlencode("MahaAuctions Loan Enquiry #{$le['id']}"); ?>" class="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600" title="Email">
+                        <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+                      </a>
+                      <form method="POST" onsubmit="return confirm('Delete this loan enquiry?')" class="inline">
+                        <input type="hidden" name="delete_loan_enquiry" value="1">
+                        <input type="hidden" name="loan_id" value="<?php echo (int)$le['id']; ?>">
+                        <button type="submit" class="btn-compact p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600" title="Delete">
+                          <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      <?php endif; ?>
+    </div>
+
     <!-- Tab switcher JS script -->
     <script>
       function switchAdminTab(tabName) {
@@ -934,23 +1156,25 @@ require_once 'includes/header.php';
           el.classList.add('hidden');
         });
         // Show target tab content
-        document.getElementById('tab-' + tabName).classList.remove('hidden');
+        const target = document.getElementById('tab-' + tabName);
+        if (target) target.classList.remove('hidden');
 
         // Reset button active styles
         const btns = document.querySelectorAll('.admin-nav-btn');
         btns.forEach(btn => {
           if (btn.dataset.tab === tabName) {
-            btn.className = "admin-nav-btn px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all";
+            btn.className = "admin-nav-btn shrink-0 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all whitespace-nowrap";
           } else {
-            btn.className = "admin-nav-btn px-4 py-2 bg-white text-slate-655 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all";
+            btn.className = "admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap";
           }
         });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         const urlParams = new URLSearchParams(window.location.search);
         const tab = urlParams.get('tab');
-        if (tab && ['stats', 'users', 'listings', 'add_property', 'leads', 'consults', 'agents'].includes(tab)) {
+        if (tab && ['stats', 'users', 'listings', 'add_property', 'leads', 'loan_enquiries', 'consults', 'agents'].includes(tab)) {
           switchAdminTab(tab);
         }
       });

@@ -809,45 +809,106 @@ $other_banks = [
     </a>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+  <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-6">
     <?php foreach ($properties as $prop): ?>
       <div class="bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-slate-200 shadow-sm sm:shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
         <div class="relative h-28 sm:h-44 bg-slate-100 overflow-hidden">
           <img src="<?php echo htmlspecialchars($prop['image']); ?>" alt="Property Image" class="w-full h-full object-cover">
-          <div class="absolute top-1.5 left-1.5 sm:top-4 sm:left-4 bg-slate-900/80 backdrop-blur text-white text-[7px] sm:text-xs font-bold px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full uppercase tracking-wider truncate max-w-[45%]">
+          <div class="absolute top-1.5 left-1.5 sm:top-4 sm:left-4 bg-slate-900/80 backdrop-blur text-white text-[8px] sm:text-xs font-bold px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full uppercase tracking-wider truncate max-w-[46%]">
             <?php echo htmlspecialchars($prop['type']); ?>
           </div>
-          <div class="absolute top-1.5 right-1.5 sm:top-4 sm:right-4 bg-emerald-500 text-white text-[7px] sm:text-xs font-black px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full uppercase tracking-wider truncate max-w-[45%]">
+          <div class="absolute top-1.5 right-1.5 sm:top-4 sm:right-4 bg-emerald-500 text-white text-[8px] sm:text-xs font-black px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full uppercase tracking-wider truncate max-w-[46%]">
             <?php echo htmlspecialchars($prop['category']); ?>
           </div>
         </div>
-        <div class="p-2 sm:p-6 space-y-2 sm:space-y-4 flex-grow flex flex-col justify-between">
+        <div class="p-2.5 sm:p-6 space-y-2 sm:space-y-4 flex-grow flex flex-col justify-between">
           <div class="space-y-1 sm:space-y-2">
             <h3 class="text-xs sm:text-lg font-black text-slate-800 leading-tight line-clamp-2 sm:line-clamp-1"><?php echo htmlspecialchars($prop['title']); ?></h3>
-            <p class="text-[9px] sm:text-xs text-slate-500 font-bold flex items-center space-x-0.5 sm:space-x-1">
-              <i data-lucide="map-pin" class="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 text-premium-emerald shrink-0"></i>
+            <p class="text-[10px] sm:text-xs text-slate-500 font-bold flex items-center space-x-1">
+              <i data-lucide="map-pin" class="h-3 w-3 sm:h-3.5 sm:w-3.5 text-premium-emerald shrink-0"></i>
               <span class="truncate"><?php echo htmlspecialchars($prop['address']); ?></span>
             </p>
           </div>
 
-          <div class="bg-slate-50 rounded-lg sm:rounded-2xl p-1.5 sm:p-4 border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-2 text-[9px] sm:text-xs">
+          <div class="bg-slate-50 rounded-lg sm:rounded-2xl p-2 sm:p-4 border border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-2 text-[10px] sm:text-xs">
             <div>
-              <span class="block text-slate-400 font-semibold uppercase tracking-wider text-[7px] sm:text-[10px]">Reserve Price</span>
-              <span class="font-extrabold text-slate-800 text-[10px] sm:text-sm block truncate"><?php echo htmlspecialchars($prop['reserve_price']); ?></span>
+              <span class="block text-slate-400 font-semibold uppercase tracking-wider text-[8px] sm:text-[10px]">Reserve Price</span>
+              <span class="font-extrabold text-slate-800 text-xs sm:text-sm block truncate"><?php echo htmlspecialchars($prop['reserve_price']); ?></span>
             </div>
             <div class="hidden sm:block">
-              <span class="block text-slate-400 font-semibold uppercase tracking-wider text-[7px] sm:text-[10px]">Institution</span>
+              <span class="block text-slate-400 font-semibold uppercase tracking-wider text-[8px] sm:text-[10px]">Institution</span>
               <span class="font-extrabold text-slate-800 truncate block text-[10px] sm:text-sm"><?php echo htmlspecialchars($prop['bank']); ?></span>
             </div>
           </div>
 
-          <a href="property.php?id=<?php echo htmlspecialchars($prop['id']); ?>" class="w-full inline-flex items-center justify-center space-x-1 bg-slate-900 hover:bg-slate-800 text-white py-2 sm:py-3 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold shadow-md transition-all touch-target">
-            <span>View Details</span>
-            <i data-lucide="arrow-up-right" class="h-3 w-3 sm:h-4 sm:w-4"></i>
-          </a>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <a href="property.php?id=<?php echo htmlspecialchars($prop['id']); ?>" class="flex-1 inline-flex items-center justify-center space-x-1 bg-slate-900 hover:bg-slate-800 text-white py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[10px] sm:text-sm font-bold shadow-sm transition-all">
+              <span>View Details</span>
+              <i data-lucide="arrow-up-right" class="h-3 w-3 sm:h-4 sm:w-4"></i>
+            </a>
+            <button type="button" onclick="openPropertyShareModal(this)"
+              data-id="<?php echo htmlspecialchars($prop['id']); ?>"
+              data-title="<?php echo htmlspecialchars($prop['title']); ?>"
+              data-price="<?php echo htmlspecialchars($prop['reserve_price']); ?>"
+              data-address="<?php echo htmlspecialchars($prop['address']); ?>"
+              data-category="<?php echo htmlspecialchars($prop['category']); ?>"
+              class="btn-compact shrink-0 h-8 w-8 sm:h-10 sm:w-10 inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-lg sm:rounded-xl transition-colors"
+              title="Share Property" aria-label="Share Property">
+              <i data-lucide="share-2" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+            </button>
+          </div>
         </div>
       </div>
     <?php endforeach; ?>
+  </div>
+</div>
+
+<!-- Live Visitor Activity & Loan Enquiry Strip -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+    <!-- Live Activity Feed Card -->
+    <div class="lg:col-span-2 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="h-9 w-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+            <i data-lucide="activity" class="h-4.5 w-4.5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-slate-900">Live Platform Activity</h3>
+            <p class="text-[11px] text-slate-500 font-semibold">Real-time investor &amp; buyer interest across Maharashtra</p>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 live-pulse-ring"></span>
+          <span id="home-live-count" class="text-xs font-black text-emerald-700 tabular-nums">--</span>
+          <span class="text-[10px] font-bold text-emerald-700 hidden sm:inline">online now</span>
+        </div>
+      </div>
+      <div id="home-live-feed" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="flex items-center gap-2 py-2 px-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-500 font-semibold">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          <span>Loading live investor activity...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loan Enquiry CTA Card -->
+    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col justify-between space-y-4">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+          <i data-lucide="landmark" class="h-3 w-3"></i>
+          <span>Finance Assistance</span>
+        </span>
+        <h3 class="text-lg sm:text-xl font-black tracking-tight leading-snug">Need a Loan for Auction Property?</h3>
+        <p class="text-xs text-slate-300 font-medium leading-relaxed">
+          Quick eligibility check, competitive bank tie-ups, and dedicated support via Email &amp; WhatsApp.
+        </p>
+      </div>
+      <a href="loan_enquiry.php" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl text-xs sm:text-sm font-black shadow-md transition-colors">
+        <span>Submit Loan Enquiry</span>
+        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+    </div>
   </div>
 </div>
 
@@ -1301,13 +1362,16 @@ $other_banks = [
               if (totalCount > 0) {
                 propsListHtml = `
                   <div class="mt-2 space-y-1.5 border-t border-slate-100 pt-2 text-left">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Matching Listings:</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Matching Listings (${totalCount}):</span>
                     ${filteredProps.slice(0, 2).map(p => `
-                      <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-xs shadow-sm">
-                        <div class="font-black text-slate-800 truncate">${p.title}</div>
-                        <div class="flex justify-between items-center mt-1 text-[11px]">
-                          <span class="font-bold text-emerald-600">${p.reserve_price}</span>
-                          <span class="text-[9px] bg-slate-200 text-slate-700 font-bold px-1.5 py-0.5 rounded uppercase">${p.category}</span>
+                      <div class="map-prop-card flex items-center gap-2.5 bg-slate-50 p-2 rounded-xl border border-slate-200/80 text-xs">
+                        ${p.image ? `<img src="${p.image}" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-slate-200">` : `<div class="w-11 h-11 rounded-lg bg-emerald-100 shrink-0"></div>`}
+                        <div class="min-w-0 flex-1">
+                          <div class="font-black text-slate-800 truncate leading-tight">${p.title}</div>
+                          <div class="flex justify-between items-center mt-1 text-[11px] gap-1">
+                            <span class="font-extrabold text-emerald-700 truncate">${p.reserve_price}</span>
+                            <span class="text-[9px] bg-white border border-slate-200 text-slate-700 font-bold px-1.5 py-0.5 rounded uppercase shrink-0">${p.category}</span>
+                          </div>
                         </div>
                       </div>
                     `).join('')}
@@ -1315,7 +1379,7 @@ $other_banks = [
                 `;
               } else {
                 propsListHtml = `
-                  <div class="mt-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center text-xs font-semibold text-slate-500">
+                  <div class="mt-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70 text-center text-xs font-semibold text-slate-500">
                     <span>0 matching properties under selected filters.</span>
                   </div>
                 `;
@@ -1444,13 +1508,16 @@ $other_banks = [
               if (totalCount > 0) {
                 propsListHtml = `
                   <div class="mt-2 space-y-1.5 border-t border-slate-100 pt-2 text-left">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Matching Listings:</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Matching Listings (${totalCount}):</span>
                     ${filteredProps.slice(0, 2).map(p => `
-                      <div class="bg-slate-50 p-2 rounded-xl border border-slate-100 text-xs shadow-sm">
-                        <div class="font-black text-slate-800 truncate">${p.title}</div>
-                        <div class="flex justify-between items-center mt-1 text-[11px]">
-                          <span class="font-bold text-emerald-600">${p.reserve_price}</span>
-                          <span class="text-[9px] bg-slate-200 text-slate-700 font-bold px-1.5 py-0.5 rounded uppercase">${p.category}</span>
+                      <div class="map-prop-card flex items-center gap-2.5 bg-slate-50 p-2 rounded-xl border border-slate-200/80 text-xs">
+                        ${p.image ? `<img src="${p.image}" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-slate-200">` : `<div class="w-11 h-11 rounded-lg bg-emerald-100 shrink-0"></div>`}
+                        <div class="min-w-0 flex-1">
+                          <div class="font-black text-slate-800 truncate leading-tight">${p.title}</div>
+                          <div class="flex justify-between items-center mt-1 text-[11px] gap-1">
+                            <span class="font-extrabold text-emerald-700 truncate">${p.reserve_price}</span>
+                            <span class="text-[9px] bg-white border border-slate-200 text-slate-700 font-bold px-1.5 py-0.5 rounded uppercase shrink-0">${p.category}</span>
+                          </div>
                         </div>
                       </div>
                     `).join('')}
@@ -1458,7 +1525,7 @@ $other_banks = [
                 `;
               } else {
                 propsListHtml = `
-                  <div class="mt-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center text-xs font-semibold text-slate-500">
+                  <div class="mt-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70 text-center text-xs font-semibold text-slate-500">
                     <span>0 matching properties under selected filters.</span>
                   </div>
                 `;

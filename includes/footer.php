@@ -78,6 +78,12 @@
               </a>
             </li>
             <li>
+              <a href="loan_enquiry.php" class="text-slate-400 hover:text-emerald-400 hover:translate-x-1 inline-flex items-center transition-all duration-300 group">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 mr-1 text-slate-600 group-hover:text-emerald-400 transition-colors"></i>
+                <span>Loan Enquiry</span>
+              </a>
+            </li>
+            <li>
               <a href="advisory.php" class="text-slate-400 hover:text-emerald-400 hover:translate-x-1 inline-flex items-center transition-all duration-300 group">
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 mr-1 text-slate-600 group-hover:text-emerald-400 transition-colors"></i>
                 <span>Legal Guidance</span>
@@ -176,6 +182,26 @@
     </div>
   </footer>
 
+  <?php require_once __DIR__ . '/share_modal.php'; ?>
+
+  <!-- Live Visitor Activity Widget (Bottom-Left Floating Pill) -->
+  <div id="live-activity-pill" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-30 max-w-[270px] sm:max-w-xs bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 transition-all duration-300">
+    <div class="relative flex h-3 w-3 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-1.5">
+        <span class="text-xs font-black text-slate-900 tabular-nums" id="live-activity-count">--</span>
+        <span class="text-[11px] font-bold text-slate-600 truncate">users viewing now</span>
+      </div>
+      <p id="live-activity-feed-text" class="text-[10px] font-semibold text-slate-400 truncate mt-0.5">Live activity across Maharashtra</p>
+    </div>
+    <button type="button" onclick="document.getElementById('live-activity-pill').classList.add('hidden')" class="btn-compact p-1 text-slate-300 hover:text-slate-600 transition-colors shrink-0" aria-label="Hide live activity">
+      <i data-lucide="x" class="h-3.5 w-3.5"></i>
+    </button>
+  </div>
+
   <!-- Leaflet Map Library Javascript dependency -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
@@ -184,6 +210,74 @@
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();
     }
+
+    // Dynamic Live Visitor Activity Polling
+    (function initLiveActivity() {
+      const countEl = document.getElementById('live-activity-count');
+      const feedEl = document.getElementById('live-activity-feed-text');
+      const homeCountEl = document.getElementById('home-live-count');
+      const homeFeedContainer = document.getElementById('home-live-feed');
+      if (!countEl && !homeCountEl) return;
+
+      let state = { min: 20, max: 150, count: 0, feed: [], feedIdx: 0 };
+
+      function applyCount(val) {
+        if (countEl) countEl.textContent = val;
+        if (homeCountEl) homeCountEl.textContent = val;
+      }
+
+      function rotateFeed() {
+        if (!state.feed.length) return;
+        const item = state.feed[state.feedIdx % state.feed.length];
+        if (feedEl && item) {
+          feedEl.textContent = `${item.text} • ${item.time}`;
+        }
+        state.feedIdx++;
+      }
+
+      function renderHomeFeed() {
+        if (!homeFeedContainer || !state.feed.length) return;
+        homeFeedContainer.innerHTML = state.feed.slice(0, 4).map(item => `
+          <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-slate-50 border border-slate-100 text-[11px] sm:text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <span class="font-semibold text-slate-700 truncate">${item.text}</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400 shrink-0">${item.time}</span>
+          </div>
+        `).join('');
+      }
+
+      function fetchLiveActivity() {
+        fetch('api/live_activity.php', { cache: 'no-store' })
+          .then(r => r.json())
+          .then(data => {
+            if (!data || !data.success) return;
+            state.min = Number(data.min_users) || 20;
+            state.max = Math.max(state.min, Number(data.max_users) || 150);
+            state.count = Number(data.count) || state.min;
+            state.feed = Array.isArray(data.feed) ? data.feed : [];
+            applyCount(state.count);
+            rotateFeed();
+            renderHomeFeed();
+          })
+          .catch(() => {});
+      }
+
+      // Initial fetch
+      fetchLiveActivity();
+      // Smooth realistic tick every 7 seconds within [min, max]
+      setInterval(() => {
+        if (!state.count) return;
+        const maxStep = Math.max(1, Math.round((state.max - state.min) * 0.05));
+        const delta = Math.floor(Math.random() * (maxStep * 2 + 1)) - maxStep;
+        state.count = Math.max(state.min, Math.min(state.max, state.count + delta));
+        applyCount(state.count);
+        rotateFeed();
+      }, 7000);
+      // Sync settings & fresh feed every 45 seconds
+      setInterval(fetchLiveActivity, 45000);
+    })();
   </script>
 </body>
 </html>

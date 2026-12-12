@@ -81,9 +81,32 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Enforce 44px minimum touch target size for interactive controls */
-.touch-target, button, a.btn, input[type="button"], input[type="submit"] {
+/* Enforce 44px minimum touch target size for primary interactive controls */
+.touch-target, a.btn, input[type="button"], input[type="submit"] {
   min-height: 44px;
+}
+
+.btn-compact {
+  min-height: 0 !important;
+}
+
+/* Minimal hover effect for Maharashtra map property cards (no size increase) */
+.map-prop-card {
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.map-prop-card:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background-color: #ecfdf5;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+}
+
+/* Subtle live dot glow */
+.live-pulse-ring {
+  animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
 
 /* Prevent automatic browser zoom on iOS by enforcing 16px min font size on input fields */

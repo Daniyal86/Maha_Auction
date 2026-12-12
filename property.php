@@ -55,6 +55,16 @@ if (isset($_SESSION['user'])) {
 $reserve_price_val = $prop['numeric_price'] ?: 100000;
 $gov_valuation_val = $prop['numeric_gov_valuation'] ?: 120000;
 
+// Open Graph / WhatsApp / Social Share metadata
+$scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$dir = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
+$page_title = $prop['title'] . ' | MahaAuctions';
+$og_title = $prop['title'] . ' - ' . $prop['reserve_price'];
+$og_description = $prop['category'] . ' • ' . $prop['type'] . ' at ' . $prop['address'] . '. View full specs & download branded PDF on MahaAuctions.';
+$og_image = $prop['image'];
+$og_url = "{$scheme}://{$host}{$dir}/property.php?id=" . urlencode($prop['id']);
+
 require_once 'includes/header.php';
 ?>
 
@@ -122,7 +132,7 @@ require_once 'includes/header.php';
           </p>
           
           <!-- Area and Square Foot (Always visible details) -->
-          <div class="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 text-xs font-bold text-slate-500">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 pt-3 border-t border-slate-100 text-xs font-bold text-slate-500">
             <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-150/40">
               <span class="block text-[9px] uppercase tracking-wider text-slate-400 mb-0.5">Approximate Area</span>
               <span class="text-sm font-black text-slate-800">
@@ -139,6 +149,35 @@ require_once 'includes/header.php';
               <span class="block text-[9px] uppercase tracking-wider text-slate-400 mb-0.5">Asset Classification</span>
               <span class="text-sm font-black text-slate-800"><?php echo htmlspecialchars($prop['type']); ?></span>
             </div>
+          </div>
+
+          <!-- Quick Actions: Share, Branded PDF, WhatsApp, Loan Enquiry -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="openPropertyShareModal(this)"
+              data-id="<?php echo htmlspecialchars($prop['id']); ?>"
+              data-title="<?php echo htmlspecialchars($prop['title']); ?>"
+              data-price="<?php echo htmlspecialchars($prop['reserve_price']); ?>"
+              data-address="<?php echo htmlspecialchars($prop['address']); ?>"
+              data-category="<?php echo htmlspecialchars($prop['category']); ?>"
+              class="btn-compact flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-extrabold shadow-sm transition-colors">
+              <i data-lucide="share-2" class="h-3.5 w-3.5"></i>
+              <span>Share</span>
+            </button>
+            <a href="property_pdf.php?id=<?php echo urlencode($prop['id']); ?>&download=1" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-colors">
+              <i data-lucide="file-down" class="h-3.5 w-3.5"></i>
+              <span>PDF Brochure</span>
+            </a>
+            <a href="https://wa.me/919604496521?text=<?php echo rawurlencode("Hello MahaAuctions, I am interested in:\n*{$prop['title']}*\nID: {$prop['listing_id']}\nPrice: {$prop['reserve_price']}\nLocation: {$prop['address']}\nLink: {$og_url}"); ?>" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#128C7E] py-2.5 px-3 rounded-xl text-xs font-extrabold transition-colors">
+              <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="loan_enquiry.php?location=<?php echo urlencode($prop['address']); ?>&value=<?php echo urlencode((string)$reserve_price_val); ?>"
+              class="flex items-center justify-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-colors">
+              <i data-lucide="landmark" class="h-3.5 w-3.5"></i>
+              <span>Apply Loan</span>
+            </a>
           </div>
         </div>
       </div>
