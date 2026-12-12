@@ -40,6 +40,7 @@ if (!empty($prop['state'])) $loc_parts[] = 'State: ' . $prop['state'];
 $loc_string = implode(' | ', $loc_parts);
 
 $auto_download = isset($_GET['download']) && $_GET['download'] == '1';
+$auto_share = isset($_GET['share']) ? trim($_GET['share']) : '';
 $safe_filename = 'MahaAuctions-' . preg_replace('/[^A-Za-z0-9\-_]/', '-', $prop['listing_id'] ?: $prop['id']) . '.pdf';
 $wa_enquiry_text = "Hello MahaAuctions, I am interested in this property:\n{$prop['title']} (ID: {$prop['listing_id']})\nPrice: {$prop['reserve_price']}\nLocation: {$prop['address']}\nLink: {$property_url}";
 $wa_enquiry_url = 'https://wa.me/919604496521?text=' . rawurlencode($wa_enquiry_text);
@@ -445,6 +446,10 @@ $svg_placeholder = "data:image/svg+xml;charset=UTF-8," . rawurlencode(
     <?php if ($auto_download): ?>
     window.addEventListener('load', () => {
       setTimeout(downloadBrochurePDF, 600);
+    });
+    <?php elseif ($auto_share === 'whatsapp' || $auto_share === 'native'): ?>
+    window.addEventListener('load', () => {
+      setTimeout(sharePdfOnWhatsApp, 600);
     });
     <?php endif; ?>
   </script>
