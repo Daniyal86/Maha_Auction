@@ -185,8 +185,10 @@
 
   <?php require_once __DIR__ . '/share_modal.php'; ?>
 
-  <!-- Live Visitor Activity Widget (Top-Right Floating Pill, user-friendly) -->
-  <div id="live-activity-pill" class="fixed top-[88px] right-3 sm:right-5 z-30 max-w-[260px] sm:max-w-[300px] bg-white/95 backdrop-blur-md border border-emerald-200 shadow-xl shadow-emerald-900/10 rounded-full pl-2 pr-2 py-1.5 flex items-center gap-2 transition-all duration-300">
+  <!-- Live Visitor Activity Widget (Compact on mobile: LIVE + number; tap to expand!) -->
+  <div id="live-activity-pill"
+       onclick="if(window.innerWidth < 640 && !event.target.closest('#live-pill-close')){ this.classList.toggle('is-expanded'); document.getElementById('live-activity-details').classList.toggle('hidden'); document.getElementById('live-pill-close').classList.toggle('hidden'); }"
+       class="fixed top-[88px] right-3 sm:right-5 z-30 max-w-[260px] sm:max-w-[300px] bg-white/95 backdrop-blur-md border border-emerald-200 shadow-lg shadow-emerald-900/10 rounded-full p-1 sm:pl-2 sm:pr-2 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 cursor-pointer sm:cursor-default transition-all duration-200">
     <!-- Eye-catching live dot badge -->
     <span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-1 rounded-full shrink-0 shadow-sm">
       <span class="relative flex h-1.5 w-1.5">
@@ -195,14 +197,13 @@
       </span>
       <span>Live</span>
     </span>
-    <div class="min-w-0 flex-1 leading-tight pr-0.5">
-      <div class="flex items-center gap-1">
-        <span class="text-xs font-black text-slate-900 tabular-nums" id="live-activity-count">--</span>
-        <span class="text-[11px] font-bold text-slate-700 truncate">buyers online</span>
-      </div>
-      <p id="live-activity-feed-text" class="text-[9.5px] font-medium text-emerald-700 truncate hidden sm:block">Checking properties right now</p>
+    <span class="text-xs font-black text-slate-900 tabular-nums pr-1.5 sm:pr-0" id="live-activity-count">--</span>
+    <!-- Expanded details: always shown on desktop, toggled on tap on mobile -->
+    <div id="live-activity-details" class="hidden sm:block min-w-0 flex-1 leading-tight pr-0.5">
+      <div class="text-[11px] font-bold text-slate-700 truncate">buyers online</div>
+      <p id="live-activity-feed-text" class="text-[9.5px] font-medium text-emerald-700 truncate">Checking properties right now</p>
     </div>
-    <button type="button" onclick="document.getElementById('live-activity-pill').classList.add('hidden')" class="btn-compact p-1 rounded-full text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors shrink-0" aria-label="Hide live users">
+    <button id="live-pill-close" type="button" onclick="event.stopPropagation(); document.getElementById('live-activity-pill').classList.add('hidden')" class="hidden sm:inline-flex btn-compact p-1 rounded-full text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors shrink-0" aria-label="Hide live users">
       <i data-lucide="x" class="h-3 w-3"></i>
     </button>
   </div>
