@@ -3,16 +3,16 @@
 ?>
   <?php if (empty($hide_public_footer)): ?>
   <!-- Global Footer -->
-  <footer class="bg-gradient-to-b from-slate-900 via-slate-950 to-black text-slate-400 border-t border-slate-800/80 pt-16 pb-8 relative overflow-hidden font-sans mt-auto">
+  <footer class="bg-gradient-to-b from-slate-900 via-slate-950 to-black text-slate-400 border-t border-slate-800/80 pt-10 sm:pt-16 pb-6 sm:pb-8 relative overflow-hidden font-sans mt-auto">
     <!-- Top Decorative Line with Glow -->
     <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent"></div>
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- Main Grid Layout -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-12 border-b border-slate-800/60">
+      <!-- Main Grid Layout (Explore & Portals side-by-side on mobile) -->
+      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-8 lg:gap-12 pb-8 sm:pb-12 border-b border-slate-800/60">
         
         <!-- Brand Info Column -->
-        <div class="space-y-4 col-span-1 lg:col-span-2">
+        <div class="space-y-4 col-span-2 lg:col-span-2">
           <a href="index.php" class="flex items-center space-x-2 group">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-900/30 group-hover:scale-105 transition-transform duration-300">
               <i data-lucide="building-2" class="h-6 w-6"></i>
@@ -143,7 +143,7 @@
         </div>
 
         <!-- Contact Support Column -->
-        <div>
+        <div class="col-span-2 md:col-span-2 lg:col-span-1">
           <h3 class="text-white font-bold text-sm tracking-wider uppercase mb-4 relative after:content-[''] after:absolute after:bottom-[-6px] after:left-0 after:w-8 after:h-[2px] after:bg-emerald-500">Contact Details</h3>
           <ul class="space-y-4 text-sm text-slate-400 pt-2">
             <li class="flex items-start space-x-3 group">

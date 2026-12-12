@@ -19,7 +19,7 @@ require_once 'includes/header.php';
           <i data-lucide="landmark" class="h-3.5 w-3.5"></i>
           <span>Maharashtra's Statutory Auction Portal</span>
         </div>
-        <h1 class="text-4xl md:text-5xl font-black leading-tight tracking-tight">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight">
           About <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">MahaAuctions</span>
         </h1>
         <p class="text-slate-300 text-sm md:text-base font-medium leading-relaxed max-w-xl">
@@ -131,7 +131,7 @@ require_once 'includes/header.php';
   </div>
 
   <!-- Bank Partners -->
-  <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-8 md:p-10 space-y-6">
+  <div class="bg-slate-50 border border-slate-200/60 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
     <div class="text-center space-y-2">
       <div class="inline-flex items-center space-x-2 text-premium-emerald text-xs font-bold uppercase tracking-widest">
         <i data-lucide="building-2" class="h-4 w-4"></i>
@@ -244,7 +244,7 @@ require_once 'includes/header.php';
   </div>
 
   <!-- CTA -->
-  <div class="bg-gradient-to-r from-premium-emerald to-teal-600 rounded-3xl p-8 md:p-12 text-white text-center space-y-5 shadow-xl shadow-emerald-200/50 relative overflow-hidden">
+  <div class="bg-gradient-to-r from-premium-emerald to-teal-600 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 text-white text-center space-y-5 shadow-xl shadow-emerald-200/50 relative overflow-hidden">
     <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:2rem_2rem]"></div>
     <div class="relative">
       <h2 class="text-3xl font-black tracking-tight">Ready to Find Your Next Property?</h2>

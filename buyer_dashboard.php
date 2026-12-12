@@ -119,7 +119,7 @@ require_once 'includes/header.php';
 
   <?php if (!$is_authorized): ?>
     <!-- Locked Unauthorized State -->
-    <div class="bg-white rounded-[32px] border border-slate-100 p-12 text-center max-w-md mx-auto space-y-6 shadow-xl relative overflow-hidden">
+    <div class="bg-white rounded-2xl sm:rounded-[32px] border border-slate-100 p-7 sm:p-12 text-center max-w-md mx-auto space-y-6 shadow-xl relative overflow-hidden">
       <div class="absolute -right-12 -top-12 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
       <div class="mx-auto h-20 w-20 bg-emerald-50 border border-emerald-100 rounded-3xl flex items-center justify-center text-premium-emerald shadow-inner">
         <i data-lucide="user-check" class="h-9 w-9"></i>

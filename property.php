@@ -95,8 +95,8 @@ require_once 'includes/header.php';
     <div class="lg:col-span-2 space-y-8">
       
       <!-- Image & Core Specs -->
-      <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg p-6 space-y-6">
-        <div class="relative h-[320px] rounded-2xl overflow-hidden bg-slate-100">
+      <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 shadow-lg p-4 sm:p-6 space-y-4 sm:space-y-6">
+        <div class="relative h-56 sm:h-[320px] rounded-2xl overflow-hidden bg-slate-100">
           <img src="<?php echo htmlspecialchars($prop['image']); ?>" alt="Property Image" class="w-full h-full object-cover">
           <div class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
             <?php echo htmlspecialchars($prop['type']); ?>
@@ -110,7 +110,7 @@ require_once 'includes/header.php';
           <span class="inline-block bg-slate-100 border border-slate-200 text-slate-600 font-bold px-2.5 py-0.5 rounded text-xs uppercase tracking-wider">
             Registry Listing ID: <?php echo htmlspecialchars($prop['listing_id']); ?>
           </span>
-          <h1 class="text-3xl font-black text-slate-800 leading-tight tracking-tight"><?php echo htmlspecialchars($prop['title']); ?></h1>
+          <h1 class="text-xl sm:text-3xl font-black text-slate-800 leading-tight tracking-tight"><?php echo htmlspecialchars($prop['title']); ?></h1>
           <p class="text-sm font-bold text-slate-500 flex items-center space-x-1.5">
             <i data-lucide="map-pin" class="h-4 w-4 text-premium-emerald shrink-0"></i>
             <span>

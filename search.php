@@ -278,7 +278,7 @@ require_once 'includes/header.php';
 
       <!-- No Results State -->
       <?php if (count($properties) === 0): ?>
-        <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4">
+        <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-7 sm:p-12 text-center space-y-4">
           <div class="mx-auto h-16 w-16 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-slate-400">
             <i data-lucide="database" class="h-8 w-8"></i>
           </div>
