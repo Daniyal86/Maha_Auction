@@ -43,6 +43,35 @@ $auto_download = isset($_GET['download']) && $_GET['download'] == '1';
 $safe_filename = 'MahaAuctions-' . preg_replace('/[^A-Za-z0-9\-_]/', '-', $prop['listing_id'] ?: $prop['id']) . '.pdf';
 $wa_enquiry_text = "Hello MahaAuctions, I am interested in this property:\n{$prop['title']} (ID: {$prop['listing_id']})\nPrice: {$prop['reserve_price']}\nLocation: {$prop['address']}\nLink: {$property_url}";
 $wa_enquiry_url = 'https://wa.me/919604496521?text=' . rawurlencode($wa_enquiry_text);
+
+// Original image if present, otherwise reliable fallback property image
+$fallback_images = [
+    'Commercial' => 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+    'Industrial' => 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
+    'Plot' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    'Land' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    'Residential' => 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80',
+];
+$default_fallback = 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80';
+foreach ($fallback_images as $key => $url) {
+    if (stripos(($prop['type'] ?? '') . ' ' . ($prop['title'] ?? ''), $key) !== false) {
+        $default_fallback = $url;
+        break;
+    }
+}
+$hero_image = !empty(trim($prop['image'] ?? '')) ? trim($prop['image']) : $default_fallback;
+$svg_placeholder = "data:image/svg+xml;charset=UTF-8," . rawurlencode(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">'
+    . '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+    . '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#065f46"/></linearGradient></defs>'
+    . '<rect width="1200" height="520" fill="url(#g)"/>'
+    . '<g fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="6">'
+    . '<path d="M240 420V220l140-90 140 90v200M560 420V160h180v260M780 420V260h180v160"/>'
+    . '<line x1="160" y1="420" x2="1040" y2="420"/></g>'
+    . '<text x="600" y="250" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="44" font-weight="bold">MahaAuctions Verified Asset</text>'
+    . '<text x="600" y="300" text-anchor="middle" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="22">' . htmlspecialchars($prop['type'] ?: 'Property') . ' &bull; ' . htmlspecialchars($prop['category'] ?: 'Auction') . '</text>'
+    . '</svg>'
+);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -63,12 +92,25 @@ $wa_enquiry_url = 'https://wa.me/919604496521?text=' . rawurlencode($wa_enquiry_
       margin: 0 auto;
       background: #ffffff;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      box-sizing: border-box;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
       .no-print { display: none !important; }
-      .pdf-sheet { box-shadow: none !important; width: 100% !important; margin: 0 !important; }
-      @page { size: A4; margin: 8mm; }
+      .pdf-sheet { box-shadow: none !important; width: 210mm !important; margin: 0 !important; border-radius: 0 !important; }
+      @page { size: A4 portrait; margin: 0mm; }
     }
   </style>
 </head>
@@ -86,115 +128,122 @@ $wa_enquiry_url = 'https://wa.me/919604496521?text=' . rawurlencode($wa_enquiry_
         <i data-lucide="download" class="h-4 w-4"></i>
         <span>Download PDF</span>
       </button>
-      <button onclick="window.print()" class="inline-flex items-center space-x-1.5 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow transition-colors">
-        <i data-lucide="printer" class="h-4 w-4"></i>
-        <span>Print / Save</span>
+      <button id="btn-share-pdf-wa" onclick="sharePdfOnWhatsApp()" class="inline-flex items-center space-x-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow transition-colors">
+        <i data-lucide="share-2" class="h-4 w-4"></i>
+        <span>Send PDF on WhatsApp</span>
       </button>
-      <a href="<?php echo htmlspecialchars($wa_enquiry_url); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow transition-colors">
-        <i data-lucide="message-circle" class="h-4 w-4"></i>
-        <span>WhatsApp</span>
-      </a>
+      <button onclick="window.print()" class="inline-flex items-center space-x-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold shadow transition-colors">
+        <i data-lucide="printer" class="h-4 w-4"></i>
+        <span>Print</span>
+      </button>
     </div>
   </div>
+  <div id="pdf-share-notice" class="no-print hidden max-w-[210mm] mx-auto mb-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-4 py-2.5 rounded-xl"></div>
 
-  <!-- Branded PDF Sheet -->
+  <!-- Branded Single-Page A4 PDF Sheet -->
   <div id="pdf-brochure-content" class="pdf-sheet rounded-none sm:rounded-2xl overflow-hidden">
 
     <!-- Brand Header -->
-    <div class="bg-slate-900 text-white px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-4 border-emerald-500">
-      <div class="flex items-center space-x-3">
-        <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
-          <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+    <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between gap-3 border-b-4 border-emerald-500">
+      <div class="flex items-center space-x-2.5">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
+          <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-4h4v4" />
           </svg>
         </div>
         <div>
-          <div class="text-2xl font-black tracking-tight leading-none">Maha<span class="text-emerald-400">Auctions</span></div>
-          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-1">Maharashtra Statutory Auction &amp; Property Portal</div>
+          <div class="text-xl font-black tracking-tight leading-none">Maha<span class="text-emerald-400">Auctions</span></div>
+          <div class="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">Maharashtra Statutory Auction &amp; Property Portal</div>
         </div>
       </div>
-      <div class="sm:text-right">
-        <span class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+      <div class="text-right shrink-0">
+        <span class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
           Official Property Brochure
         </span>
-        <div class="text-xs font-bold text-slate-300 mt-1">Listing ID: <?php echo htmlspecialchars($prop['listing_id']); ?></div>
+        <div class="text-[11px] font-bold text-slate-300 mt-0.5">ID: <?php echo htmlspecialchars($prop['listing_id']); ?></div>
       </div>
     </div>
 
-    <!-- Property Hero Image -->
-    <div class="relative bg-slate-100 h-60 sm:h-72 overflow-hidden">
-      <img src="<?php echo htmlspecialchars($prop['image']); ?>" crossorigin="anonymous" alt="<?php echo htmlspecialchars($prop['title']); ?>" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
-      <div class="absolute top-4 left-4 flex items-center gap-2">
-        <span class="bg-slate-900/90 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+    <!-- Property Hero Image (Original if available, else fallback) -->
+    <div class="relative bg-slate-900 h-56 overflow-hidden">
+      <img id="pdf-hero-img"
+           src="<?php echo htmlspecialchars($hero_image); ?>"
+           data-fallback="<?php echo htmlspecialchars($default_fallback); ?>"
+           data-svg-fallback="<?php echo htmlspecialchars($svg_placeholder); ?>"
+           onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src=this.dataset.fallback;}else{this.onerror=null;this.src=this.dataset.svgFallback;}"
+           crossorigin="anonymous"
+           alt="<?php echo htmlspecialchars($prop['title']); ?>"
+           class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"></div>
+      <div class="absolute top-3 left-4 flex items-center gap-1.5">
+        <span class="bg-slate-900/90 text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
           <?php echo htmlspecialchars($prop['type']); ?>
         </span>
-        <span class="bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+        <span class="bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
           <?php echo htmlspecialchars($prop['category']); ?>
         </span>
       </div>
-      <div class="absolute bottom-4 left-6 right-6 text-white">
-        <h1 class="text-xl sm:text-2xl font-black leading-tight drop-shadow"><?php echo htmlspecialchars($prop['title']); ?></h1>
-        <p class="text-xs sm:text-sm font-semibold text-slate-200 mt-1 flex items-center gap-1">
-          <span>&#x1F4CD;</span>
-          <span><?php echo htmlspecialchars($prop['address']); ?></span>
+      <div class="absolute bottom-3 left-5 right-5 text-white">
+        <h1 class="text-lg sm:text-xl font-black leading-tight drop-shadow line-clamp-2"><?php echo htmlspecialchars($prop['title']); ?></h1>
+        <p class="text-[11px] font-semibold text-slate-200 mt-0.5 truncate">
+          &#x1F4CD; <?php echo htmlspecialchars($prop['address']); ?>
         </p>
       </div>
     </div>
 
-    <div class="p-6 sm:p-8 space-y-6">
+    <div class="px-6 py-4 space-y-3.5">
 
-      <!-- Price & Location Highlight Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Reserve / Listed Price</div>
-          <div class="text-xl font-black text-emerald-900 mt-0.5"><?php echo htmlspecialchars($prop['reserve_price']); ?></div>
+      <!-- Price & Valuation Strip -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700">Reserve / Listed Price</div>
+          <div class="text-lg font-black text-emerald-900 mt-0.5 leading-tight"><?php echo htmlspecialchars($prop['reserve_price']); ?></div>
         </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">EMD Amount</div>
-          <div class="text-base font-black text-slate-900 mt-1"><?php echo htmlspecialchars($prop['emd'] ?: 'N/A'); ?></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">EMD Amount</div>
+          <div class="text-sm font-black text-slate-900 mt-1 leading-tight"><?php echo htmlspecialchars($prop['emd'] ?: 'N/A'); ?></div>
         </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Gov / Market Valuation</div>
-          <div class="text-base font-black text-slate-900 mt-1"><?php echo htmlspecialchars($prop['government_valuation'] ?: 'N/A'); ?></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Gov / Market Valuation</div>
+          <div class="text-sm font-black text-slate-900 mt-1 leading-tight"><?php echo htmlspecialchars($prop['government_valuation'] ?: 'N/A'); ?></div>
         </div>
       </div>
 
       <!-- Full Location -->
-      <div class="border border-slate-200 rounded-xl p-4 bg-white">
-        <div class="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Property Location</div>
-        <div class="text-sm font-bold text-slate-900"><?php echo htmlspecialchars($prop['address']); ?></div>
+      <div class="border border-slate-200 rounded-xl px-3.5 py-2.5 bg-white">
+        <div class="text-[9px] font-black uppercase tracking-wider text-slate-500">Property Location</div>
+        <div class="text-xs font-bold text-slate-900 mt-0.5"><?php echo htmlspecialchars($prop['address']); ?></div>
         <?php if (!empty($loc_string)): ?>
-          <div class="text-xs font-semibold text-slate-500 mt-1"><?php echo htmlspecialchars($loc_string); ?></div>
+          <div class="text-[10px] font-semibold text-slate-500 mt-0.5"><?php echo htmlspecialchars($loc_string); ?></div>
         <?php endif; ?>
       </div>
 
       <!-- Specifications Grid -->
       <div>
-        <h2 class="text-xs font-black uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-2 mb-3">Property Specifications</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
-            <span class="block text-[9px] font-bold uppercase text-slate-400">Listing ID</span>
+        <h2 class="text-[10px] font-black uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-2">Property Specifications</h2>
+        <div class="grid grid-cols-3 gap-2 text-[11px]">
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <span class="block text-[8px] font-bold uppercase text-slate-400">Listing ID</span>
             <span class="font-extrabold text-slate-800"><?php echo htmlspecialchars($prop['listing_id']); ?></span>
           </div>
-          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
-            <span class="block text-[9px] font-bold uppercase text-slate-400">Property Type</span>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <span class="block text-[8px] font-bold uppercase text-slate-400">Property Type</span>
             <span class="font-extrabold text-slate-800"><?php echo htmlspecialchars($prop['type']); ?></span>
           </div>
-          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
-            <span class="block text-[9px] font-bold uppercase text-slate-400">Category</span>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <span class="block text-[8px] font-bold uppercase text-slate-400">Category</span>
             <span class="font-extrabold text-slate-800"><?php echo htmlspecialchars($prop['category']); ?></span>
           </div>
-          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
-            <span class="block text-[9px] font-bold uppercase text-slate-400">Bank / Institution</span>
-            <span class="font-extrabold text-slate-800"><?php echo htmlspecialchars($prop['bank'] ?: 'N/A'); ?></span>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <span class="block text-[8px] font-bold uppercase text-slate-400">Bank / Institution</span>
+            <span class="font-extrabold text-slate-800 truncate block"><?php echo htmlspecialchars($prop['bank'] ?: 'N/A'); ?></span>
           </div>
-          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
-            <span class="block text-[9px] font-bold uppercase text-slate-400">Possession Status</span>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <span class="block text-[8px] font-bold uppercase text-slate-400">Possession Status</span>
             <span class="font-extrabold text-slate-800"><?php echo htmlspecialchars($prop['possession'] ?: 'N/A'); ?></span>
           </div>
-          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
-            <span class="block text-[9px] font-bold uppercase text-slate-400">Auction Date</span>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            <span class="block text-[8px] font-bold uppercase text-slate-400">Auction Date</span>
             <span class="font-extrabold text-emerald-700"><?php echo !empty($prop['auction_date']) ? htmlspecialchars(date('d M Y, h:i A', strtotime($prop['auction_date']))) : 'Open / Contact Us'; ?></span>
           </div>
         </div>
@@ -202,54 +251,54 @@ $wa_enquiry_url = 'https://wa.me/919604496521?text=' . rawurlencode($wa_enquiry_
 
       <!-- Description -->
       <div>
-        <h2 class="text-xs font-black uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-2 mb-2">Asset Overview &amp; Highlights</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-          <?php echo nl2br(htmlspecialchars($prop['details'] ?: 'Contact MahaAuctions for detailed inspection reports and statutory auction documentation.')); ?>
+        <h2 class="text-[10px] font-black uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">Asset Overview &amp; Highlights</h2>
+        <p class="text-[11px] text-slate-600 leading-snug font-medium line-clamp-3">
+          <?php echo htmlspecialchars($prop['details'] ?: 'Contact MahaAuctions for detailed inspection reports and statutory auction documentation.'); ?>
         </p>
       </div>
 
       <?php if (!empty($prop['notice_english'])): ?>
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-        <h3 class="text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1.5">Statutory Notice Summary</h3>
-        <p class="text-[11px] text-slate-600 leading-relaxed font-serif">
-          <?php echo htmlspecialchars(mb_strimwidth($prop['notice_english'], 0, 500, '...')); ?>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+        <h3 class="text-[9px] font-black uppercase tracking-wider text-slate-600 mb-0.5">Statutory Notice Summary</h3>
+        <p class="text-[10px] text-slate-600 leading-snug font-serif line-clamp-2">
+          <?php echo htmlspecialchars(mb_strimwidth($prop['notice_english'], 0, 260, '...')); ?>
         </p>
       </div>
       <?php endif; ?>
 
       <!-- Company Contact Details & Direct Enquiry Link -->
-      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row justify-between gap-4">
-        <div class="space-y-1.5 text-xs">
-          <div class="text-[10px] font-black uppercase tracking-widest text-emerald-400">Contact MahaAuctions</div>
-          <div class="text-sm font-black">MahaAuctions Advisory &amp; Statutory Desk</div>
-          <div class="text-slate-300">Office No. 8, First Floor, Charudataa Chambers, Kanhere Wadi, Near C.B.S. Signal, Nashik, Maharashtra - 422001</div>
-          <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1 font-bold text-emerald-300">
+      <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between gap-4">
+        <div class="space-y-1 text-[10px] min-w-0">
+          <div class="text-[9px] font-black uppercase tracking-widest text-emerald-400">Contact MahaAuctions</div>
+          <div class="text-xs font-black">MahaAuctions Advisory &amp; Statutory Desk</div>
+          <div class="text-slate-300 leading-snug">Office No. 8, First Floor, Charudataa Chambers, Kanhere Wadi, Near C.B.S. Signal, Nashik, Maharashtra - 422001</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 pt-0.5 font-bold text-emerald-300">
             <span>Tel / WhatsApp: +91 96044 96521</span>
             <span>Email: support@mahaauctions.gov.in</span>
           </div>
           <?php if (!empty($prop['agent_name'])): ?>
-          <div class="text-[11px] text-slate-300 pt-1">
+          <div class="text-[10px] text-slate-300">
             Assigned Inspector: <span class="font-bold text-white"><?php echo htmlspecialchars($prop['agent_name']); ?></span>
             <?php if (!empty($prop['agent_phone'])): ?> &bull; <?php echo htmlspecialchars($prop['agent_phone']); ?><?php endif; ?>
           </div>
           <?php endif; ?>
         </div>
 
-        <div class="flex flex-col justify-center gap-2 sm:items-end shrink-0">
-          <a href="<?php echo htmlspecialchars($property_url); ?>" class="inline-flex items-center justify-center bg-emerald-500 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl">
-            Enquire / View Live Listing &rarr;
+        <div class="flex flex-col justify-center gap-1.5 items-end shrink-0">
+          <a href="<?php echo htmlspecialchars($property_url); ?>" class="inline-flex items-center justify-center bg-emerald-500 text-slate-950 font-black text-[10px] px-3.5 py-2 rounded-lg whitespace-nowrap">
+            Enquire / View Listing &rarr;
           </a>
-          <a href="<?php echo htmlspecialchars($loan_url); ?>" class="inline-flex items-center justify-center bg-white/10 border border-white/20 text-white font-bold text-[11px] px-4 py-2 rounded-xl">
-            Apply for Auction Loan
+          <a href="<?php echo htmlspecialchars($loan_url); ?>" class="inline-flex items-center justify-center bg-white/10 border border-white/20 text-white font-bold text-[10px] px-3.5 py-1.5 rounded-lg whitespace-nowrap">
+            Apply for Loan
           </a>
-          <div class="text-[9px] text-slate-400 break-all max-w-[210px] sm:text-right">
+          <div class="text-[8px] text-slate-400 break-all max-w-[180px] text-right">
             <?php echo htmlspecialchars($property_url); ?>
           </div>
         </div>
       </div>
 
       <!-- Footer Disclaimer -->
-      <div class="text-[9px] text-slate-400 flex flex-col sm:flex-row justify-between gap-1 border-t border-slate-100 pt-3">
+      <div class="text-[8.5px] text-slate-400 flex justify-between gap-2 border-t border-slate-100 pt-2">
         <span>Generated on <?php echo date('d M Y, h:i A'); ?> &bull; MahaAuctions &copy; 2026</span>
         <span>All auction details are subject to bank notice verification.</span>
       </div>
@@ -259,38 +308,138 @@ $wa_enquiry_url = 'https://wa.me/919604496521?text=' . rawurlencode($wa_enquiry_
   <script>
     if (typeof lucide !== 'undefined') lucide.createIcons();
 
-    function downloadBrochurePDF() {
-      const btn = document.getElementById('btn-download-pdf');
+    const PDF_FILENAME = <?php echo json_encode($safe_filename); ?>;
+    const WA_ENQUIRY_URL = <?php echo json_encode($wa_enquiry_url); ?>;
+    const PROP_TITLE = <?php echo json_encode($prop['title']); ?>;
+
+    // Wait for hero image to settle (or fall back cleanly) before rasterizing PDF
+    function ensureImageReady() {
+      const img = document.getElementById('pdf-hero-img');
+      if (!img) return Promise.resolve();
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          if (!img.naturalWidth) {
+            img.src = img.dataset.svgFallback;
+          }
+          resolve();
+        }, 3000);
+        img.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+        img.addEventListener('error', () => {
+          clearTimeout(timer);
+          img.src = img.dataset.svgFallback;
+          setTimeout(resolve, 150);
+        }, { once: true });
+      });
+    }
+
+    // Build a GUARANTEED SINGLE-PAGE A4 PDF Blob using html2pdf + jsPDF fit-to-page
+    async function generateSinglePagePdfBlob() {
+      await ensureImageReady();
       const element = document.getElementById('pdf-brochure-content');
+      const opt = {
+        margin: 0,
+        filename: PDF_FILENAME,
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, allowTaint: false, backgroundColor: '#ffffff', logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      const worker = html2pdf().set(opt).from(element);
+      const canvas = await worker.toCanvas().get('canvas');
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+
+      // Fit entire canvas onto EXACTLY 1 A4 page (210mm x 297mm) preserving aspect ratio
+      const { jsPDF } = window.jspdf || { jsPDF: (await worker.toPdf().get('pdf')).constructor };
+      const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const pad = 6;
+      const availW = pageW - pad * 2;
+      const availH = pageH - pad * 2;
+      const ratio = Math.min(availW / canvas.width, availH / canvas.height);
+      const drawW = canvas.width * ratio;
+      const drawH = canvas.height * ratio;
+      const offsetX = (pageW - drawW) / 2;
+      const offsetY = pad;
+
+      pdf.addImage(imgData, 'JPEG', offsetX, offsetY, drawW, drawH, undefined, 'FAST');
+      return { pdf, blob: pdf.output('blob') };
+    }
+
+    function showNotice(msg) {
+      const box = document.getElementById('pdf-share-notice');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    async function downloadBrochurePDF() {
+      const btn = document.getElementById('btn-download-pdf');
       if (typeof html2pdf === 'undefined') {
         window.print();
         return;
       }
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span>Generating PDF...</span>';
+        btn.innerHTML = '<span>Generating...</span>';
       }
-      const opt = {
-        margin: [6, 6, 6, 6],
-        filename: <?php echo json_encode($safe_filename); ?>,
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
-      html2pdf().set(opt).from(element).save().then(() => {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<i data-lucide="download" class="h-4 w-4"></i><span>Download PDF</span>';
-          if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-      }).catch(() => {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<i data-lucide="download" class="h-4 w-4"></i><span>Download PDF</span>';
-          if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
+      try {
+        const { pdf } = await generateSinglePagePdfBlob();
+        pdf.save(PDF_FILENAME);
+        showNotice('Single-page PDF brochure downloaded: ' + PDF_FILENAME);
+      } catch (err) {
         window.print();
-      });
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="download" class="h-4 w-4"></i><span>Download PDF</span>';
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
+    }
+
+    // Sends actual PDF file via native Share Sheet on mobile (WhatsApp supports attached PDF),
+    // and on desktop downloads the PDF + opens WhatsApp ready to attach.
+    async function sharePdfOnWhatsApp() {
+      const btn = document.getElementById('btn-share-pdf-wa');
+      if (typeof html2pdf === 'undefined') {
+        window.open(WA_ENQUIRY_URL, '_blank');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Preparing PDF...</span>';
+      }
+      try {
+        const { pdf, blob } = await generateSinglePagePdfBlob();
+        const file = new File([blob], PDF_FILENAME, { type: 'application/pdf' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: PROP_TITLE,
+            text: PROP_TITLE + ' - Property Brochure (MahaAuctions)'
+          });
+          showNotice('PDF shared! Select WhatsApp to send the file directly.');
+        } else {
+          // Desktop fallback: download real PDF then open WhatsApp
+          pdf.save(PDF_FILENAME);
+          showNotice('Single-page PDF downloaded (' + PDF_FILENAME + '). Attach it directly in the WhatsApp chat that just opened.');
+          window.open(WA_ENQUIRY_URL, '_blank', 'noopener');
+        }
+      } catch (err) {
+        // User cancelled share sheet or error
+        if (err && err.name !== 'AbortError') {
+          window.open(WA_ENQUIRY_URL, '_blank', 'noopener');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="share-2" class="h-4 w-4"></i><span>Send PDF on WhatsApp</span>';
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
     }
 
     <?php if ($auto_download): ?>
