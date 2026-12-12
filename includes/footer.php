@@ -185,21 +185,21 @@
 
   <?php require_once __DIR__ . '/share_modal.php'; ?>
 
-  <!-- Live Visitor Activity Widget (Bottom-Left Floating Pill) -->
-  <div id="live-activity-pill" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-30 max-w-[270px] sm:max-w-xs bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 transition-all duration-300">
-    <div class="relative flex h-3 w-3 shrink-0">
+  <!-- Live Visitor Activity Widget (Top-Right Floating Pill, below navbar) -->
+  <div id="live-activity-pill" class="fixed top-[88px] right-3 sm:right-5 z-30 max-w-[235px] sm:max-w-[270px] bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-lg shadow-emerald-900/10 rounded-full pl-3 pr-2 py-1.5 flex items-center gap-2 transition-all duration-300">
+    <div class="relative flex h-2.5 w-2.5 shrink-0">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
     </div>
-    <div class="min-w-0 flex-1">
-      <div class="flex items-center gap-1.5">
-        <span class="text-xs font-black text-slate-900 tabular-nums" id="live-activity-count">--</span>
-        <span class="text-[11px] font-bold text-slate-600 truncate">users viewing now</span>
+    <div class="min-w-0 flex-1 leading-tight">
+      <div class="flex items-center gap-1">
+        <span class="text-xs font-black text-emerald-700 tabular-nums" id="live-activity-count">--</span>
+        <span class="text-[11px] font-bold text-slate-700 truncate">viewing now</span>
       </div>
-      <p id="live-activity-feed-text" class="text-[10px] font-semibold text-slate-400 truncate mt-0.5">Live activity across Maharashtra</p>
+      <p id="live-activity-feed-text" class="text-[9px] font-semibold text-slate-400 truncate hidden sm:block">Live activity across Maharashtra</p>
     </div>
-    <button type="button" onclick="document.getElementById('live-activity-pill').classList.add('hidden')" class="btn-compact p-1 text-slate-300 hover:text-slate-600 transition-colors shrink-0" aria-label="Hide live activity">
-      <i data-lucide="x" class="h-3.5 w-3.5"></i>
+    <button type="button" onclick="document.getElementById('live-activity-pill').classList.add('hidden')" class="btn-compact p-1 rounded-full text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors shrink-0" aria-label="Hide live activity">
+      <i data-lucide="x" class="h-3 w-3"></i>
     </button>
   </div>
   <?php endif; ?>
