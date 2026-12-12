@@ -327,13 +327,15 @@ if ($is_admin) {
     $cities = $pdo->query("SELECT * FROM cities ORDER BY name ASC")->fetchAll();
 }
 
+$hide_public_nav = $is_admin;
+$hide_public_footer = $is_admin;
 require_once 'includes/header.php';
 ?>
 
+<?php if (!$is_admin): ?>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-  <?php if (!$is_admin): ?>
     <!-- Unauthorized locked view -->
-    <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-md mx-auto space-y-6 shadow-xl">
+    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center max-w-md mx-auto space-y-6 shadow-xl">
       <div class="mx-auto h-16 w-16 bg-red-50 border border-red-100 rounded-2xl flex items-center justify-center text-red-500">
         <i data-lucide="shield-alert" class="h-8 w-8"></i>
       </div>
@@ -345,34 +347,121 @@ require_once 'includes/header.php';
         Admin Verification Login
       </button>
     </div>
-  <?php else: ?>
-    
-    <!-- Admin Header Banner -->
-    <div class="flex flex-col gap-4">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight flex items-center space-x-2">
-          <i data-lucide="shield-check" class="h-7 w-7 sm:h-8 sm:w-8 text-premium-emerald animate-pulse shrink-0"></i>
-          <span>Global Administration Command Center</span>
-        </h1>
-        <p class="text-xs text-slate-500 font-semibold mt-1">
-          Authorized Admin: <?php echo htmlspecialchars($_SESSION['user']['name']); ?> (<?php echo htmlspecialchars($_SESSION['user']['email']); ?>)
-        </p>
-      </div>
-      
-      <!-- Mobile-friendly horizontally scrollable tab navigation -->
-      <div class="-mx-4 sm:mx-0">
-        <div class="flex overflow-x-auto scrollbar-hide gap-2 px-4 sm:px-0 pb-1">
-          <button onclick="switchAdminTab('stats')" class="admin-nav-btn shrink-0 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all whitespace-nowrap" data-tab="stats">Overview</button>
-          <button onclick="switchAdminTab('users')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="users">Users</button>
-          <button onclick="switchAdminTab('listings')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="listings">Properties</button>
-          <button onclick="switchAdminTab('add_property')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="add_property">Post Property</button>
-          <button onclick="switchAdminTab('leads')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="leads">Leads Board</button>
-          <button onclick="switchAdminTab('loan_enquiries')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="loan_enquiries">Loan Enquiries (<?php echo $total_loan_enquiries; ?>)</button>
-          <button onclick="switchAdminTab('consults')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="consults">Consultations</button>
-          <button onclick="switchAdminTab('agents')" class="admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap" data-tab="agents">Agents & Cities</button>
+</div>
+<?php else: ?>
+<div class="min-h-screen flex bg-slate-100">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="admin-sidebar-backdrop" onclick="toggleAdminSidebar(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- Dedicated Admin Sidebar (Fixed on desktop, slide-out drawer on mobile/tablet) -->
+  <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-slate-900 text-slate-300 flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-2xl lg:shadow-none">
+    <!-- Brand -->
+    <div class="h-16 px-5 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center space-x-2.5">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md">
+          <i data-lucide="shield-check" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <div class="text-base font-black tracking-tight text-white leading-none">Maha<span class="text-emerald-400">Auctions</span></div>
+          <div class="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">Super Admin Panel</div>
         </div>
       </div>
+      <button type="button" onclick="toggleAdminSidebar(false)" class="btn-compact lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Close sidebar">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
     </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <button type="button" onclick="switchAdminTab('stats')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all" data-tab="stats" data-label="Overview">
+        <i data-lucide="layout-dashboard" class="h-4 w-4 shrink-0"></i>
+        <span>Overview</span>
+      </button>
+      <button type="button" onclick="switchAdminTab('users')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="users" data-label="Users Registry">
+        <i data-lucide="users" class="h-4 w-4 shrink-0"></i>
+        <span>Users</span>
+      </button>
+      <button type="button" onclick="switchAdminTab('listings')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="listings" data-label="Properties">
+        <i data-lucide="building-2" class="h-4 w-4 shrink-0"></i>
+        <span>Properties</span>
+      </button>
+      <button type="button" onclick="switchAdminTab('add_property')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="add_property" data-label="Post Property">
+        <i data-lucide="plus-circle" class="h-4 w-4 shrink-0"></i>
+        <span>Post Property</span>
+      </button>
+      <button type="button" onclick="switchAdminTab('leads')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="leads" data-label="Leads Board">
+        <i data-lucide="calendar" class="h-4 w-4 shrink-0"></i>
+        <span>Leads Board</span>
+      </button>
+      <button type="button" onclick="switchAdminTab('loan_enquiries')" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="loan_enquiries" data-label="Loan Enquiries">
+        <span class="flex items-center gap-3">
+          <i data-lucide="landmark" class="h-4 w-4 shrink-0"></i>
+          <span>Loan Enquiries</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300"><?php echo $total_loan_enquiries; ?></span>
+      </button>
+      <button type="button" onclick="switchAdminTab('consults')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="consults" data-label="Consultations">
+        <i data-lucide="message-square" class="h-4 w-4 shrink-0"></i>
+        <span>Consultations</span>
+      </button>
+      <button type="button" onclick="switchAdminTab('agents')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition-all" data-tab="agents" data-label="Agents & Cities">
+        <i data-lucide="users-2" class="h-4 w-4 shrink-0"></i>
+        <span>Agents &amp; Cities</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Profile, Home (no logout), and Logout Buttons -->
+    <div class="p-3 border-t border-slate-800 space-y-2 bg-slate-950/40">
+      <div class="flex items-center gap-2.5 px-2 py-1.5">
+        <div class="h-8 w-8 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">
+          <?php echo strtoupper(substr($_SESSION['user']['name'] ?? 'A', 0, 1)); ?>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-black text-white truncate"><?php echo htmlspecialchars($_SESSION['user']['name']); ?></div>
+          <div class="text-[10px] text-slate-400 font-semibold truncate"><?php echo htmlspecialchars($_SESSION['user']['email']); ?></div>
+        </div>
+      </div>
+
+      <a href="index.php" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors">
+        <i data-lucide="home" class="h-4 w-4 text-emerald-400"></i>
+        <span>Go to Home Page</span>
+      </a>
+      <a href="logout.php" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-xs font-bold transition-colors">
+        <i data-lucide="log-out" class="h-4 w-4"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Compact Sticky Top Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="toggleAdminSidebar(true)" class="btn-compact lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700" aria-label="Open menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+        <div class="min-w-0">
+          <h1 id="admin-active-title" class="text-base sm:text-xl font-black text-slate-900 tracking-tight truncate">Overview</h1>
+          <p class="text-[10px] sm:text-xs text-slate-500 font-semibold truncate hidden sm:block">MahaAuctions Global Administration</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.php" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors" title="Visit Home Page without logging out">
+          <i data-lucide="external-link" class="h-3.5 w-3.5 text-emerald-600"></i>
+          <span class="hidden sm:inline">View Site</span>
+        </a>
+        <a href="logout.php" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition-colors" title="Logout">
+          <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+          <span class="hidden sm:inline">Logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Scrollable Dashboard Body -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-full overflow-x-hidden">
 
     <!-- Feedback messages -->
     <?php if (!empty($success_msg)): ?>
@@ -1148,8 +1237,23 @@ require_once 'includes/header.php';
       <?php endif; ?>
     </div>
 
-    <!-- Tab switcher JS script -->
+    <!-- Tab switcher & Mobile Drawer JS -->
     <script>
+      function toggleAdminSidebar(open) {
+        const sidebar = document.getElementById('admin-sidebar');
+        const backdrop = document.getElementById('admin-sidebar-backdrop');
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+          document.body.classList.add('modal-open');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+          document.body.classList.remove('modal-open');
+        }
+      }
+
       function switchAdminTab(tabName) {
         // Hide all tab contents
         document.querySelectorAll('.admin-tab-content').forEach(el => {
@@ -1159,15 +1263,26 @@ require_once 'includes/header.php';
         const target = document.getElementById('tab-' + tabName);
         if (target) target.classList.remove('hidden');
 
-        // Reset button active styles
-        const btns = document.querySelectorAll('.admin-nav-btn');
-        btns.forEach(btn => {
+        // Update sidebar active styles & top bar title
+        const titleEl = document.getElementById('admin-active-title');
+        document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+          const isLoan = btn.dataset.tab === 'loan_enquiries';
+          const baseLayout = isLoan
+            ? 'admin-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all'
+            : 'admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all';
           if (btn.dataset.tab === tabName) {
-            btn.className = "admin-nav-btn shrink-0 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all whitespace-nowrap";
+            btn.className = baseLayout + ' bg-emerald-600 text-white shadow-sm';
+            if (titleEl && btn.dataset.label) titleEl.textContent = btn.dataset.label;
           } else {
-            btn.className = "admin-nav-btn shrink-0 px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all whitespace-nowrap";
+            btn.className = baseLayout + ' text-slate-300 hover:bg-slate-800 hover:text-white';
           }
         });
+
+        // Auto-close sidebar on mobile after selecting a tab
+        if (window.innerWidth < 1024) {
+          toggleAdminSidebar(false);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
@@ -1179,8 +1294,10 @@ require_once 'includes/header.php';
         }
       });
     </script>
-  <?php endif; ?>
+    </main>
+  </div>
 </div>
+<?php endif; ?>
 
 <?php
 require_once 'includes/auth_modal.php';

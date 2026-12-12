@@ -106,6 +106,7 @@ require_once __DIR__ . '/../config/google.php';
 <body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col antialiased">
 
   <!-- Global Header Navigation -->
+  <?php if (empty($hide_public_nav)): ?>
   <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-20">
@@ -425,3 +426,4 @@ require_once __DIR__ . '/../config/google.php';
       });
     }
   </script>
+  <?php endif; ?>

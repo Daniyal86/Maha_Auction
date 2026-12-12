@@ -1,6 +1,7 @@
 <?php
 // includes/footer.php
 ?>
+  <?php if (empty($hide_public_footer)): ?>
   <!-- Global Footer -->
   <footer class="bg-gradient-to-b from-slate-900 via-slate-950 to-black text-slate-400 border-t border-slate-800/80 pt-16 pb-8 relative overflow-hidden font-sans mt-auto">
     <!-- Top Decorative Line with Glow -->
@@ -201,6 +202,7 @@
       <i data-lucide="x" class="h-3.5 w-3.5"></i>
     </button>
   </div>
+  <?php endif; ?>
 
   <!-- Leaflet Map Library Javascript dependency -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
