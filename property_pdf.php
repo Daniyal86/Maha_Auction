@@ -141,6 +141,20 @@ $svg_placeholder = "data:image/svg+xml;charset=UTF-8," . rawurlencode(
   </div>
   <div id="pdf-share-notice" class="no-print hidden max-w-[210mm] mx-auto mb-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-4 py-2.5 rounded-xl"></div>
 
+  <?php if ($auto_share === 'whatsapp' || $auto_share === 'native'): ?>
+  <div class="no-print max-w-[210mm] mx-auto mb-4 bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg border border-emerald-500/40">
+    <div class="text-xs space-y-0.5">
+      <div class="font-black text-emerald-400 uppercase tracking-wider text-[10px]">Ready to Share Single-Page PDF</div>
+      <div class="font-bold text-white">Tap the button to attach the actual <span class="text-emerald-300">.PDF file</span> (not a link).</div>
+      <div class="text-[11px] text-slate-300">Mobile opens WhatsApp with the PDF attached. Desktop downloads the PDF so you can attach it in WhatsApp Web.</div>
+    </div>
+    <button type="button" onclick="sharePdfOnWhatsApp()" class="shrink-0 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-3 rounded-xl text-xs font-black shadow-md transition-colors">
+      <i data-lucide="file-up" class="h-4 w-4"></i>
+      <span>Share PDF File Now</span>
+    </button>
+  </div>
+  <?php endif; ?>
+
   <!-- Branded Single-Page A4 PDF Sheet -->
   <div id="pdf-brochure-content" class="pdf-sheet rounded-none sm:rounded-2xl overflow-hidden">
 
@@ -446,10 +460,6 @@ $svg_placeholder = "data:image/svg+xml;charset=UTF-8," . rawurlencode(
     <?php if ($auto_download): ?>
     window.addEventListener('load', () => {
       setTimeout(downloadBrochurePDF, 600);
-    });
-    <?php elseif ($auto_share === 'whatsapp' || $auto_share === 'native'): ?>
-    window.addEventListener('load', () => {
-      setTimeout(sharePdfOnWhatsApp, 600);
     });
     <?php endif; ?>
   </script>
