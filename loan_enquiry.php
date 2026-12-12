@@ -163,6 +163,16 @@ require_once 'includes/header.php';
         </div>
 
         <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="emi-prop-value" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Property Value (₹)</label>
+              <input type="number" id="emi-prop-value" min="0" step="10000" placeholder="e.g. 5000000" oninput="syncFromEmiInputs()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+              <label for="emi-loan-amount" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Loan Amount (₹)</label>
+              <input type="number" id="emi-loan-amount" min="0" step="10000" placeholder="e.g. 4000000" oninput="syncFromEmiInputs()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500">
+            </div>
+          </div>
           <div>
             <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
               <span>Interest Rate</span>
@@ -222,9 +232,27 @@ require_once 'includes/header.php';
     return '₹ ' + Math.round(num).toLocaleString('en-IN');
   }
 
-  function updateLoanEMI() {
-    const valInput = parseFloat(document.getElementById('loan-prop-value').value) || 0;
-    const loanInput = parseFloat(document.getElementById('loan-amount').value) || 0;
+  function syncFromEmiInputs() {
+    const emiVal = document.getElementById('emi-prop-value').value;
+    const emiLoan = document.getElementById('emi-loan-amount').value;
+    document.getElementById('loan-prop-value').value = emiVal;
+    document.getElementById('loan-amount').value = emiLoan;
+    updateLoanEMI(true);
+  }
+
+  function updateLoanEMI(fromEmi) {
+    const formValEl = document.getElementById('loan-prop-value');
+    const formLoanEl = document.getElementById('loan-amount');
+    const emiValEl = document.getElementById('emi-prop-value');
+    const emiLoanEl = document.getElementById('emi-loan-amount');
+
+    if (!fromEmi) {
+      if (emiValEl && formValEl) emiValEl.value = formValEl.value;
+      if (emiLoanEl && formLoanEl) emiLoanEl.value = formLoanEl.value;
+    }
+
+    const valInput = parseFloat((fromEmi ? emiValEl : formValEl).value) || 0;
+    const loanInput = parseFloat((fromEmi ? emiLoanEl : formLoanEl).value) || 0;
     const rate = parseFloat(document.getElementById('emi-rate').value) || 8.75;
     const years = parseInt(document.getElementById('emi-tenure').value, 10) || 15;
 
