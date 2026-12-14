@@ -162,3 +162,28 @@ INSERT INTO `properties` (`id`, `listing_id`, `city_id`, `title`, `type`, `categ
 ('prop-7', 'MA-2026-007', 'nashik', 'Grape Vineyard with Farmhouse in Dindori', 'Agricultural', 'Auction', 'Survey No. 45, Dindori Grape Valley, Nashik', '₹ 3.20 Cr', 32000000, '₹ 32.00 Lakhs', '₹ 4.10 Cr', 41000000, '2026-07-15 10:00:00', 'Central Bank of India', 'Vineyards Estate Pvt Ltd', 'Physical', 'agt-1', 'https://images.unsplash.com/photo-1552594612-9c3f256a4276?auto=format&fit=crop&w=800&q=80', '10-acre fully operational premium grape vineyard in Dindori valley. Includes drip irrigation systems, warehouse storage, water borewells, and a beautiful 2 BHK boutique farmhouse.', 'PUBLIC TENDER AUCTION: Sale under SARFAESI Security Interest Enforcement. 10 acres agricultural grape farm. All assets mortgaged under Central Bank of India will be auctioned online.', 'सार्वजनिक निविदा लिलाव: सरफेसी कायद्यांतर्गत विक्री नोटीस. सेंट्रल बँक ऑफ इंडियाकडे तारण असलेली १० एकर द्राक्ष शेती व फार्महाऊस ऑनलाईन लिलावात विक्रीसाठी उपलब्ध.', 1),
 
 ('prop-8', 'MA-2026-008', 'thane', 'Spacious 3 BHK in Hiranandani Estate', 'Residential', 'Auction', 'Tower 4, Hiranandani Estate, Ghodbunder Road, Thane', '₹ 2.10 Cr', 21000000, '₹ 21.00 Lakhs', '₹ 2.70 Cr', 27000000, '2026-07-10 11:00:00', 'Kotak Mahindra Bank', 'Sunil Gavaskar Ltd', 'Physical', 'agt-2', 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80', 'High-floor premium luxury residence in Hiranandani Estate, Thane. Exquisite fittings, massive marble tiling, dynamic cross ventilation, and scenic views of the surrounding hills.', 'SALE PROCLAMATION FOR E-AUCTION: Under SARFAESI security enforcement guidelines. Bank dues amount to ₹1.95 Cr. Bids strictly accepted on e-portal until auction day.', 'ई-लिलाव विक्री घोषणापत्र: सरफेसी सुरक्षा कायद्याअंतर्गत नोटीस. कोटक महिंद्रा बँकेचे रु. १.९५ कोटी थकबाकी वसुलीसाठी लिलाव. बोली केवळ अधिकृत वेब पोर्टलवर स्वीकारली जाईल.', 1);
+
+CREATE TABLE IF NOT EXISTS `site_settings` (
+  `setting_key` VARCHAR(64) PRIMARY KEY,
+  `setting_value` TEXT NOT NULL,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`) VALUES
+('live_users_min', '20'),
+('live_users_max', '150');
+
+CREATE TABLE IF NOT EXISTS `loan_enquiries` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `customer_name` VARCHAR(120) NOT NULL,
+  `mobile_number` VARCHAR(20) NOT NULL,
+  `email` VARCHAR(150) NOT NULL,
+  `property_location` VARCHAR(255) NOT NULL,
+  `estimated_value` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+  `required_loan_amount` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
+  `loan_type` VARCHAR(100) NOT NULL,
+  `additional_info` TEXT DEFAULT NULL,
+  `status` ENUM('New', 'Contacted', 'In Review', 'Approved', 'Rejected') DEFAULT 'New',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

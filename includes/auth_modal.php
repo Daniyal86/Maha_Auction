@@ -511,10 +511,10 @@
                 </div>
                 <span class="text-[9px] bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded-full font-bold uppercase">Seller</span>
               </button>
-              <button type="button" onclick="selectMockProfile('Adv. Sajid Kureshi', 'sajid@mahaauctions.com', 'lawyer', '${provider}', '${selectedRole}', '${enrollmentId}')" class="flex items-center justify-between p-3 border border-slate-150 rounded-2xl hover:bg-slate-50 transition-all text-left w-full">
+              <button type="button" onclick="selectMockProfile('Adv. Gauri Acharya', 'gauri@mahaauctions.com', 'lawyer', '${provider}', '${selectedRole}', '${enrollmentId}')" class="flex items-center justify-between p-3 border border-slate-150 rounded-2xl hover:bg-slate-50 transition-all text-left w-full">
                 <div>
-                  <div class="text-xs font-black text-slate-800">Adv. Sajid Kureshi (Lawyer)</div>
-                  <div class="text-[10px] text-slate-400 font-semibold">sajid@mahaauctions.com</div>
+                  <div class="text-xs font-black text-slate-800">Adv. Gauri Acharya (Lawyer)</div>
+                  <div class="text-[10px] text-slate-400 font-semibold">gauri@mahaauctions.com</div>
                 </div>
                 <span class="text-[9px] bg-indigo-50 text-indigo-600 border border-indigo-100 px-2 py-0.5 rounded-full font-bold uppercase">Lawyer</span>
               </button>

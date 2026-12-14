@@ -23,479 +23,53 @@ $properties = array_slice($all_properties, 0, 3);
 require_once 'includes/header.php';
 ?>
 
-<!-- Hero Section (Luxury Real Estate + Auction theme with 3D Carousels) -->
-<div id="hero-section" class="relative bg-[#0F172A] text-white overflow-hidden py-8 md:py-14 lg:py-16 xl:py-20 min-h-[500px] lg:min-h-[600px] flex items-center">
-  <!-- Subtle low opacity grid overlay -->
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30 pointer-events-none"></div>
+<!-- Hero Section -->
+<section id="hero-section" aria-labelledby="hero-heading" class="maha-hero relative overflow-hidden border-b border-slate-200/80 min-h-[480px] md:min-h-[540px] lg:min-h-[600px] flex items-center">
+  <!-- Hero Background Image -->
+  <img
+    src="./assets/hero.png"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover object-[76%_center] md:object-center pointer-events-none select-none"
+  >
 
-  <!-- Subtle abstract blurred emerald lighting (vignette + glow) -->
-  <div class="absolute -left-[10%] top-[10%] w-[40%] h-[60%] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="absolute -right-[10%] bottom-[10%] w-[40%] h-[60%] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <!-- Subtle white gradient overlay behind left-aligned copy -->
+  <div class="maha-hero-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-  <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
-    <div class="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-      
-      <!-- Left Zone (3 columns out of 12) -->
-      <div class="hidden lg:block lg:col-span-3 h-[460px] relative hero-3d-scene" aria-hidden="true">
-        <div class="hero-track-container">
-          <div class="card-track card-track-left space-y-8 py-4">
-            <!-- Property 1 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">SARFAESI FORECLOSURE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Worli Apartment" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Worli 3 BHK Sea Apartment</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Worli, Mumbai</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 4.50 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RESIDENTIAL</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 2 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0 pop-front">
-              <div class="pop-badge bg-gradient-to-r from-amber-500 to-amber-600">PREMIUM OFFICE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="BKC Office" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Commercial Space in BKC</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">BKC, Mumbai</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 12.00 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">COMMERCIAL</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 3 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge bg-gradient-to-r from-teal-500 to-emerald-600">LUXURY VILLA</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Koregaon Villa" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">4 BHK Koregaon Park Villa</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Koregaon Park, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 1.80 L / Mo</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RENTAL</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 4 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">HIGH-RISE TOWERS</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Trump Penthouse" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Trump Towers Penthouse</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Kalyani Nagar, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 8.20 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RESIDENTIAL</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 5 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">HIGH-END ESTATE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Hiranandani Flat" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Hiranandani Estate 3 BHK</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Ghodbunder Rd, Thane</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 2.10 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RESIDENTIAL</span>
-                </div>
-              </div>
-            </div>
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:py-16 lg:py-20">
+    <div class="max-w-[40.625rem]">
+      <p class="text-[0.6875rem] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8F6010] mb-4">
+        YOUR TRUSTED AUCTION PROPERTY PARTNER
+      </p>
 
-            <!-- Duplicate for Infinite Loop -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">SARFAESI FORECLOSURE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Worli Apartment" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Worli 3 BHK Sea Apartment</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Worli, Mumbai</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 4.50 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RESIDENTIAL</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0 pop-front">
-              <div class="pop-badge bg-gradient-to-r from-amber-500 to-amber-600">PREMIUM OFFICE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="BKC Office" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Commercial Space in BKC</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">BKC, Mumbai</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 12.00 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">COMMERCIAL</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge bg-gradient-to-r from-teal-500 to-emerald-600">LUXURY VILLA</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Koregaon Villa" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">4 BHK Koregaon Park Villa</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Koregaon Park, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 1.80 L / Mo</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RENTAL</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">HIGH-RISE TOWERS</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Trump Penthouse" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Trump Towers Penthouse</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Kalyani Nagar, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 8.20 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RESIDENTIAL</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">HIGH-END ESTATE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Hiranandani Flat" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Hiranandani Estate 3 BHK</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Ghodbunder Rd, Thane</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 2.10 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">RESIDENTIAL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Center Zone (6 columns out of 12 on desktop, 8 columns on tablet, 12 columns on mobile) -->
-      <div class="col-span-1 md:col-span-8 lg:col-span-6 text-center space-y-6 z-30 px-4 md:px-6">
-        <div class="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-emerald-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm backdrop-blur-md">
-          <i data-lucide="map-pin" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
-          <span>Maharashtra District Council</span>
-        </div>
-        
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
-          Premium Statutory <br class="hidden sm:inline" />
-          Auction & <span class="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent whitespace-nowrap">Property Portal</span>
-        </h1>
-        
-        <p class="text-slate-350 max-w-2xl mx-auto text-xs sm:text-base font-medium leading-relaxed">
-          Explore vetted court auctions, private seller listings, monthly rentals, and high-value heavy deposit flats verified under ready reckoner valuations.
-        </p>
+      <h1 id="hero-heading" class="maha-hero-title font-extrabold tracking-tight text-[#0B1F44] mb-5">
+        We Handle the Process,<br>
+        <span class="text-[#9A6B16]">You Focus on Ownership.</span>
+      </h1>
 
-        <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2 sm:pt-4 max-w-md mx-auto">
-          <a href="search.php" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-premium-emerald to-teal-600 hover:from-premium-emeraldHover hover:to-teal-700 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm font-extrabold shadow-lg shadow-emerald-500/20 transition-all touch-target">
-            <i data-lucide="search" class="h-5 w-5"></i>
-            <span>Explore Foreclosures</span>
-          </a>
-          <button onclick="openTrialModal('Hero Section Alert')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/10 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl text-sm font-extrabold backdrop-blur-md transition-all touch-target">
-            <i data-lucide="bell" class="h-5 w-5"></i>
-            <span>Setup Instant SMS Alerts</span>
-          </button>
-        </div>
-      </div>
-      
-      <!-- Right Zone (3 columns out of 12 on desktop, 4 columns on tablet, hidden on mobile) -->
-      <div class="hidden md:block md:col-span-4 lg:col-span-3 h-[460px] relative hero-3d-scene" aria-hidden="true">
-        <div class="hero-track-container">
-          <div class="card-track card-track-right space-y-8 py-4">
-            <!-- Property 6 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge bg-gradient-to-r from-indigo-500 to-blue-600">AGRICULTURAL LAND</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1552594612-9c3f256a4276?auto=format&fit=crop&w=800&q=80" alt="Nashik Farmhouse" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Nashik Grape Vineyard</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Dindori, Nashik</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 3.20 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">AUCTION</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 7 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0 pop-front">
-              <div class="pop-badge bg-gradient-to-r from-orange-500 to-red-600">INDUSTRIAL SHED</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1580982327559-c1202864eb05?auto=format&fit=crop&w=800&q=80" alt="Bhosari Shed" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">MIDC Bhosari Industrial Shed</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Bhosari MIDC, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 2.80 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">AUCTION</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 8 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">HEAVY DEPOSIT</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Meadows Deposit" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">2 BHK Meadows Flat</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Hiranandani, Thane</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 25.00 Lakhs</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">DEPOSIT</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 9 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge bg-gradient-to-r from-emerald-500 to-cyan-600">LUXURY ESTATE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" alt="Lonavala Villa" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Lonavala Valley View Villa</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Gold Valley, Lonavala</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 6.50 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">AUCTION</span>
-                </div>
-              </div>
-            </div>
-            <!-- Property 10 -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">RETAIL SHOWROOM</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80" alt="Viman Retail" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Retail Showroom space</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Viman Nagar, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 4.10 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">COMMERCIAL</span>
-                </div>
-              </div>
-            </div>
+      <p class="maha-hero-desc text-slate-700 font-normal max-w-[36rem] mb-7">
+        From your first property search to the final paperwork, we're here to make your journey simpler.
+      </p>
 
-            <!-- Duplicate for Infinite Loop -->
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge bg-gradient-to-r from-indigo-500 to-blue-600">AGRICULTURAL LAND</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1552594612-9c3f256a4276?auto=format&fit=crop&w=800&q=80" alt="Nashik Farmhouse" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Nashik Grape Vineyard</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Dindori, Nashik</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 3.20 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">AUCTION</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0 pop-front">
-              <div class="pop-badge bg-gradient-to-r from-orange-500 to-red-600">INDUSTRIAL SHED</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1580982327559-c1202864eb05?auto=format&fit=crop&w=800&q=80" alt="Bhosari Shed" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">MIDC Bhosari Industrial Shed</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Bhosari MIDC, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 2.80 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">AUCTION</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">HEAVY DEPOSIT</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Meadows Deposit" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">2 BHK Meadows Flat</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Hiranandani, Thane</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 25.00 Lakhs</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">DEPOSIT</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge bg-gradient-to-r from-emerald-500 to-cyan-600">LUXURY ESTATE</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" alt="Lonavala Villa" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Lonavala Valley View Villa</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Gold Valley, Lonavala</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 6.50 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">AUCTION</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-3d-card flex flex-col justify-between shrink-0">
-              <div class="pop-badge">RETAIL SHOWROOM</div>
-              <div class="hero-3d-card-img-container">
-                <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80" alt="Viman Retail" loading="lazy">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
-              </div>
-              <div class="hero-3d-card-details flex-grow flex flex-col justify-between">
-                <div class="space-y-0.5">
-                  <h4 class="text-xs font-black text-white truncate">Retail Showroom space</h4>
-                  <p class="text-[9px] font-bold text-slate-400 flex items-center space-x-0.5">
-                    <i data-lucide="map-pin" class="h-2.5 w-2.5 text-emerald-400 shrink-0"></i>
-                    <span class="truncate">Viman Nagar, Pune</span>
-                  </p>
-                </div>
-                <div class="flex justify-between items-center border-t border-white/5 pt-1.5 mt-1 text-[10px]">
-                  <span class="font-extrabold text-emerald-400">₹ 4.10 Cr</span>
-                  <span class="bg-white/10 px-1.5 py-0.5 rounded text-[8px] font-black text-slate-300 uppercase tracking-wider">COMMERCIAL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-6">
+        <a href="search.php"
+           class="maha-hero-btn-primary inline-flex items-center justify-center bg-[#0B1F44] hover:bg-[#132E61] text-white border border-transparent font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F44] touch-target">
+          Explore Properties
+        </a>
+        <a href="agents.php"
+           class="maha-hero-btn-secondary inline-flex items-center justify-center bg-white/85 hover:bg-[#0B1F44] text-[#0B1F44] hover:text-white border-2 border-[#0B1F44] font-semibold text-sm sm:text-base px-6 py-3.5 rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F44] touch-target">
+          Get Assistance
+        </a>
       </div>
 
+      <p class="text-xs sm:text-[0.8125rem] font-bold uppercase tracking-[0.16em] text-[#0B1F44]/85">
+        — MAHA-AUCTION
+      </p>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Bank Partners Marquee Section -->
 <?php
@@ -1697,31 +1271,6 @@ $other_banks = [
     .catch(() => {
       errorEl.textContent = 'Server communications failed.';
       errorEl.classList.remove('hidden');
-    });
-  }
-
-  // 3D Parallax effect on mouse movement for the hero section
-  const heroSection = document.getElementById('hero-section');
-  if (heroSection) {
-    let tick = false;
-    heroSection.addEventListener('mousemove', (e) => {
-      if (!tick) {
-        window.requestAnimationFrame(() => {
-          const rect = heroSection.getBoundingClientRect();
-          const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2); // -1 to 1
-          const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2); // -1 to 1
-          heroSection.style.setProperty('--mouse-x', x.toFixed(3));
-          heroSection.style.setProperty('--mouse-y', y.toFixed(3));
-          tick = false;
-        });
-        tick = true;
-      }
-    });
-
-    // Reset rotation on mouse leave
-    heroSection.addEventListener('mouseleave', () => {
-      heroSection.style.setProperty('--mouse-x', '0');
-      heroSection.style.setProperty('--mouse-y', '0');
     });
   }
 </script>

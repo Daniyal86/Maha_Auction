@@ -30,10 +30,6 @@ require_once 'includes/header.php';
             <i data-lucide="search" class="h-4 w-4"></i>
             <span>Browse Auctions</span>
           </a>
-          <a href="advisory.php" class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 hover:bg-white/20 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:-translate-y-0.5 touch-target">
-            <i data-lucide="shield-check" class="h-4 w-4"></i>
-            <span>Legal Advisory</span>
-          </a>
         </div>
       </div>
 
@@ -191,30 +187,32 @@ require_once 'includes/header.php';
         <span>Leadership & Vision</span>
       </div>
       <h2 class="text-3xl font-black text-slate-800">Meet Our Co-founders</h2>
-      <p class="text-slate-500 text-sm font-medium max-w-xl mx-auto">The legal expertise and technological innovation behind Maharashtra's leading statutory auction portal.</p>
+      <p class="text-slate-500 text-sm font-medium max-w-xl mx-auto">The vision and technological innovation behind Maharashtra's leading statutory auction portal.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
       
-      <!-- Advocate Sajid Kureshi -->
+      <!-- Founder Kureshi -->
       <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300 flex flex-col items-center text-center group">
-        <!-- Image Container with decorative background -->
-        <div class="relative w-56 h-64 mb-6 flex items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-t from-emerald-500/10 to-teal-500/5 border border-slate-100 group-hover:border-emerald-200/50 transition-colors">
+        <!-- Placeholder Avatar Container with decorative background -->
+        <div class="relative w-56 h-64 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-t from-emerald-500/10 to-teal-500/5 border border-slate-100 group-hover:border-emerald-200/50 transition-colors" aria-hidden="true">
           <!-- Background Glow Circle -->
           <div class="absolute bottom-4 w-44 h-44 rounded-full bg-gradient-to-tr from-emerald-500/20 to-teal-500/20 blur-md opacity-70 group-hover:scale-110 transition-transform duration-500"></div>
-          <!-- cutout image -->
-          <img src="./assets/COfounder/forabout.png" alt="Adv. Sajid Kureshi" class="relative z-10 h-60 object-contain group-hover:scale-105 transition-transform duration-500">
+          <!-- Placeholder Portrait -->
+          <div class="relative z-10 w-28 h-28 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-900/15 flex items-center justify-center border-4 border-white group-hover:scale-105 transition-transform duration-500">
+            <i data-lucide="user" class="w-12 h-12"></i>
+          </div>
         </div>
-        <h3 class="text-lg font-black text-slate-800">Adv. Sajid Kureshi</h3>
-        <p class="text-emerald-600 text-xs font-bold uppercase tracking-wider mt-1">Founder & Advocate</p>
+        <h3 class="text-lg font-black text-slate-800">Kureshi</h3>
+        <p class="text-emerald-600 text-xs font-bold uppercase tracking-wider mt-1">Founder</p>
         <p class="text-slate-500 text-xs mt-3 leading-relaxed font-medium">
-          Over 7 years of legal expertise in property litigations, SARFAESI appeals, and DRT counsels across Maharashtra.
+          Visionary founder behind MahaAuctions, driving transparent statutory property auctions and asset discovery across Maharashtra.
         </p>
         <div class="flex items-center space-x-2.5 mt-4">
-          <a href="advisory.php" class="inline-flex items-center space-x-1 text-xs font-bold text-slate-500 hover:text-emerald-600 transition-colors">
-            <i data-lucide="scale" class="w-3.5 h-3.5"></i>
-            <span>Consult Profile</span>
-          </a>
+          <span class="inline-flex items-center space-x-1 text-xs font-bold text-slate-400">
+            <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+            <span>Co-Founder</span>
+          </span>
         </div>
       </div>
 
@@ -253,10 +251,6 @@ require_once 'includes/header.php';
         <a href="search.php" class="inline-flex items-center space-x-2 bg-white text-emerald-700 hover:bg-emerald-50 px-6 py-3 rounded-xl text-sm font-black shadow-lg transition-all hover:-translate-y-0.5 touch-target">
           <i data-lucide="search" class="h-4 w-4"></i>
           <span>Search Auctions</span>
-        </a>
-        <a href="advisory.php" class="inline-flex items-center space-x-2 bg-white/15 border border-white/30 hover:bg-white/25 text-white px-6 py-3 rounded-xl text-sm font-black transition-all hover:-translate-y-0.5 touch-target">
-          <i data-lucide="user-check" class="h-4 w-4"></i>
-          <span>Consult an Advocate</span>
         </a>
       </div>
     </div>

@@ -6,7 +6,7 @@ require_once 'includes/advocates_data.php';
 $advocate_id = isset($_GET['id']) ? $_GET['id'] : '';
 
 if (!isset($advocates_data[$advocate_id])) {
-    header('Location: advisory.php');
+    header('Location: index.php');
     exit;
 }
 
@@ -39,9 +39,9 @@ require_once 'includes/header.php';
 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-24 sm:py-10 space-y-3.5 sm:space-y-8">
 
   <!-- Navigation Breadcrumb -->
-  <a href="advisory.php" class="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold text-slate-500 hover:text-premium-emerald transition-colors px-1">
+  <a href="index.php" class="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold text-slate-500 hover:text-premium-emerald transition-colors px-1">
     <i data-lucide="arrow-left" class="h-4 w-4"></i>
-    <span>Back to Legal Panel</span>
+    <span>Back to Home</span>
   </a>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 items-start">

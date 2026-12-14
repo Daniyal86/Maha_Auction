@@ -85,12 +85,6 @@
               </a>
             </li>
             <li>
-              <a href="advisory.php" class="text-slate-400 hover:text-emerald-400 hover:translate-x-1 inline-flex items-center transition-all duration-300 group">
-                <i data-lucide="chevron-right" class="w-3.5 h-3.5 mr-1 text-slate-600 group-hover:text-emerald-400 transition-colors"></i>
-                <span>Legal Guidance</span>
-              </a>
-            </li>
-            <li>
               <a href="agents.php" class="text-slate-400 hover:text-emerald-400 hover:translate-x-1 inline-flex items-center transition-all duration-300 group">
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 mr-1 text-slate-600 group-hover:text-emerald-400 transition-colors"></i>
                 <span>Verified Agents</span>
@@ -187,25 +181,22 @@
 
   <!-- Live Visitor Activity Widget (Compact on mobile: LIVE + number; tap to expand!) -->
   <div id="live-activity-pill"
-       onclick="if(window.innerWidth < 640 && !event.target.closest('#live-pill-close')){ this.classList.toggle('is-expanded'); document.getElementById('live-activity-details').classList.toggle('hidden'); document.getElementById('live-pill-close').classList.toggle('hidden'); }"
-       class="fixed top-[88px] right-3 sm:right-5 z-30 max-w-[260px] sm:max-w-[300px] bg-white/95 backdrop-blur-md border border-emerald-200 shadow-lg shadow-emerald-900/10 rounded-full p-1 sm:pl-2 sm:pr-2 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 cursor-pointer sm:cursor-default transition-all duration-200">
-    <!-- Eye-catching live dot badge -->
-    <span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-1 rounded-full shrink-0 shadow-sm">
-      <span class="relative flex h-1.5 w-1.5">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
-        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
-      </span>
-      <span>Live</span>
-    </span>
-    <span class="text-xs font-black text-slate-900 tabular-nums pr-1.5 sm:pr-0" id="live-activity-count">--</span>
+       class="fixed top-[88px] right-3 sm:right-5 z-30 max-w-[260px] sm:max-w-[300px] bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_8px_24px_-4px_rgba(15,23,42,0.12),0_2px_6px_-1px_rgba(15,23,42,0.06)] rounded-full p-1 sm:pl-2 sm:pr-4 sm:py-1.5 flex items-center gap-2 sm:gap-2.5 cursor-pointer sm:cursor-default transition-shadow duration-200">
+    <!-- Light inner LIVE badge with blinking red dot -->
+    <!-- Red LIVE badge with white blinking dot -->
+<span class="inline-flex items-center gap-1.5 bg-red-600 border border-red-600 text-white text-[9.5px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 shadow-sm">
+  <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+    <span class="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+    <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+  </span>
+  <span>LIVE</span>
+</span>
+    <span class="text-xs sm:text-[13px] font-black text-slate-900 tabular-nums pr-2 sm:pr-0" id="live-activity-count">--</span>
     <!-- Expanded details: always shown on desktop, toggled on tap on mobile -->
-    <div id="live-activity-details" class="hidden sm:block min-w-0 flex-1 leading-tight pr-0.5">
-      <div class="text-[11px] font-bold text-slate-700 truncate">buyers online</div>
+    <div id="live-activity-details" class="hidden sm:block min-w-0 flex-1 leading-tight">
+      <div class="text-[11px] font-bold text-slate-900 truncate">buyers online</div>
       <p id="live-activity-feed-text" class="text-[9.5px] font-medium text-emerald-700 truncate">Checking properties right now</p>
     </div>
-    <button id="live-pill-close" type="button" onclick="event.stopPropagation(); document.getElementById('live-activity-pill').classList.add('hidden')" class="hidden sm:inline-flex btn-compact p-1 rounded-full text-slate-300 hover:text-slate-600 hover:bg-slate-100 transition-colors shrink-0" aria-label="Hide live users">
-      <i data-lucide="x" class="h-3 w-3"></i>
-    </button>
   </div>
   <?php endif; ?>
 
@@ -217,6 +208,55 @@
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();
     }
+
+    // Live Visitor Pill: mobile expand toggle & scroll-synced top offset (compositor-only translate3d)
+    (function initLivePillBehavior() {
+      const pill = document.getElementById('live-activity-pill');
+      if (!pill) return;
+
+      const countEl = document.getElementById('live-activity-count');
+      const pillDetails = document.getElementById('live-activity-details');
+
+      if (pillDetails) {
+        pill.addEventListener('click', () => {
+          if (window.innerWidth >= 640) return;
+          const expanded = pill.classList.toggle('is-expanded');
+          pillDetails.classList.toggle('hidden', !expanded);
+          pill.classList.toggle('pr-3', expanded);
+          if (countEl) {
+            countEl.classList.toggle('pr-2', !expanded);
+          }
+        });
+      }
+
+      const nav = document.querySelector('body > nav');
+      const baseTop = 88;   // Matches top-[88px] (80px navbar + 8px gap)
+      const topMargin = 12; // Flush top margin (top-3) once navbar scrolls out of view
+      const navGap = 8;
+
+      let rafId = null;
+      function syncPillOffset() {
+        rafId = null;
+        let targetTop = topMargin;
+        if (nav) {
+          const navBottom = nav.getBoundingClientRect().bottom;
+          targetTop = Math.max(topMargin, Math.round(navBottom + navGap));
+        }
+        const offsetY = Math.min(0, targetTop - baseTop);
+        pill.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+      }
+
+      function scheduleSync() {
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(syncPillOffset);
+        }
+      }
+
+      syncPillOffset();
+      window.addEventListener('scroll', scheduleSync, { passive: true });
+      window.addEventListener('resize', scheduleSync, { passive: true });
+      window.addEventListener('pageshow', syncPillOffset);
+    })();
 
     // Dynamic Live Visitor Activity Polling
     (function initLiveActivity() {

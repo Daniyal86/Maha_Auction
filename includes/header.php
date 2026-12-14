@@ -23,7 +23,7 @@ require_once __DIR__ . '/../config/google.php';
   
   <!-- Open Graph / WhatsApp / Social Media Share Meta Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MahaAuctions">
+  <meta property="og:site_name" content="MahaEAuctions">
   <meta property="og:title" content="<?php echo htmlspecialchars($og_title ?? ($page_title ?? 'MahaAuctions - Verified Bank Auction Properties in Maharashtra')); ?>">
   <meta property="og:description" content="<?php echo htmlspecialchars($og_description ?? 'Explore verified SARFAESI bank auctions, commercial assets, residential properties, and easy loan assistance across Maharashtra.'); ?>">
   <?php if (!empty($og_image)): ?>
@@ -116,7 +116,7 @@ require_once __DIR__ . '/../config/google.php';
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-premium-emerald to-teal-600 text-white shadow-md shadow-emerald-200/50 group-hover:scale-105 transition-transform">
               <i data-lucide="building-2" class="h-6 w-6"></i>
             </div>
-            <span class="text-2xl font-black tracking-tight">Maha<span class="text-slate-900">Auctions</span></span>
+            <span class="text-2xl font-black tracking-tight">MahaE<span class="text-slate-900">Auctions</span></span>
           </a>
         </div>
 
@@ -125,7 +125,6 @@ require_once __DIR__ . '/../config/google.php';
           <a href="index.php" class="<?php echo $current_page == 'index.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Home</a>
           <a href="search.php" class="<?php echo $current_page == 'search.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Data Surfing</a>
           <a href="loan_enquiry.php" class="<?php echo $current_page == 'loan_enquiry.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Loan Enquiry</a>
-          <a href="advisory.php" class="<?php echo $current_page == 'advisory.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Legal Guidance</a>
           <a href="agents.php" class="<?php echo $current_page == 'agents.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">Verified Agents</a>
           <a href="about.php" class="<?php echo $current_page == 'about.php' ? 'text-premium-emerald border-premium-emerald font-bold' : 'text-slate-655 border-transparent hover:text-slate-900 font-semibold'; ?> border-b-2 py-2 text-sm transition-all">About</a>
           
@@ -258,7 +257,6 @@ require_once __DIR__ . '/../config/google.php';
       <a href="index.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'index.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Home</a>
       <a href="search.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'search.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Data Surfing</a>
       <a href="loan_enquiry.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'loan_enquiry.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Loan Enquiry</a>
-      <a href="advisory.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'advisory.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Legal Guidance</a>
       <a href="agents.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'agents.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">Verified Agents</a>
       <a href="about.php" class="block px-3 py-2.5 rounded-lg text-base font-semibold <?php echo $current_page == 'about.php' ? 'text-premium-emerald bg-emerald-50' : 'text-slate-700 hover:bg-slate-50'; ?>">About</a>
       

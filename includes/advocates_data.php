@@ -2,23 +2,6 @@
 // includes/advocates_data.php
 
 $advocates_data = [
-    'adv-sajid' => [
-        'id' => 'adv-sajid',
-        'name' => 'Adv. Sajid Kureshi',
-        'role' => 'Founding Member & Principal Arbitrator',
-        'rating' => '5.00',
-        'experience' => '20 Yrs Exp',
-        'specialty' => 'SARFAESI Appellate Litigations, Land Title Searches & DRT Counsel',
-        'image' => './assets/COfounder/for%20legal.png',
-        'founding' => true,
-        'bio' => 'Adv. Sajid Kureshi is the founding visionary behind MahaAuctions Legal Advisory. With over two decades of extensive courtroom experience, he has pioneered specialized litigation strategies for SARFAESI and DRT cases across Maharashtra. His precise interpretation of the law has resulted in numerous landmark judgments favoring real estate buyers and investors.',
-        'history' => [
-            ['year' => '2023', 'title' => 'Landmark DRT Victory', 'desc' => 'Successfully challenged a wrongful possession notice saving a 10Cr commercial asset.'],
-            ['year' => '2021', 'title' => 'Supreme Court Appearance', 'desc' => 'Represented a consortium of buyers in a heavy deposit dispute.'],
-            ['year' => '2015', 'title' => 'Appointed Principal Arbitrator', 'desc' => 'Recognized by the state bar for excellence in property arbitration.']
-        ],
-        'fee_structure' => '₹5,000 / initial consultation'
-    ],
     'adv-gauri' => [
         'id' => 'adv-gauri',
         'name' => 'Adv. Gauri Dnyaneshwar Acharya',
